@@ -6,7 +6,8 @@ Pages
 - index.html        Home
 - services.html     Services, how we work, who we help
 - pricing.html      Packages and pricing, FAQ
-- about.html        About us, why Iverflow, our work
+- about.html        About us, why Iverflow
+- work.html         Our work (client sites open in a new tab)
 - contact.html      Free website check form and contact details
 - thank-you.html    Shown after the form is sent
 - privacy.html      Privacy policy

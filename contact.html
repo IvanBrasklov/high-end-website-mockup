@@ -69,7 +69,7 @@
     <nav id="nav" aria-label="Main">
       <a href="services.html">Services</a>
       <a href="pricing.html">Pricing</a>
-      <a href="about.html#work">Our work</a>
+      <a href="work.html">Our work</a>
       <a href="about.html">About</a>
       <a href="contact.html" aria-current="page">Contact</a>
     </nav>
@@ -92,7 +92,7 @@
       </div>
       <div class="ct">
         <span>Prefer to message us directly?</span>
-        <a href="https://wa.me/27659676396" rel="noopener">WhatsApp: 065 967 6396</a>
+        <a href="https://wa.me/27659676396" target="_blank" rel="noopener noreferrer">WhatsApp: 065 967 6396</a>
         <a href="mailto:iverny26@gmail.com">Email: iverny26@gmail.com</a>
       </div>
     </div>
@@ -119,7 +119,7 @@
       <label class="full">Anything else?<textarea id="f-msg" name="message" placeholder="What you do, what's working, what isn't…"></textarea></label>
       <button class="btn p" type="submit" id="f-go">Request my free check <svg><use href="#i-arrow"/></svg></button>
       <p class="fmsg" id="fmsg">Your request is emailed straight to Iverflow, and you can send it on WhatsApp (065 967 6396) in one tap. We only use your details to reply.</p>
-      <div class="send" id="send" hidden><a class="btn wb" id="s-wa" rel="noopener"><svg><use href="#i-wa"/></svg>Send on WhatsApp</a><a class="btn o" id="s-mail"><svg><use href="#i-mail"/></svg>Send by email</a></div>
+      <div class="send" id="send" hidden><a class="btn wb" id="s-wa" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>Send on WhatsApp</a><a class="btn o" id="s-mail"><svg><use href="#i-mail"/></svg>Send by email</a></div>
     </form>
   </div>
 </section>
@@ -146,16 +146,16 @@
   <div class="wrap">
     <span class="big" aria-hidden="true"><svg viewBox="0 0 1810 272"><use href="#logo"/></svg></span>
     <div class="fcols">
-      <div><p class="tl">Design. Develop. Grow.</p><p style="margin-top:12px;max-width:34ch">Websites, Google visibility and digital marketing for businesses of every size. South Africa first.</p><p style="margin-top:16px"><a href="https://wa.me/27659676396" rel="noopener" style="display:inline;color:#fff">WhatsApp 065 967 6396</a><br><a href="mailto:iverny26@gmail.com" style="display:inline;color:#fff">iverny26@gmail.com</a></p></div>
+      <div><p class="tl">Design. Develop. Grow.</p><p style="margin-top:12px;max-width:34ch">Websites, Google visibility and digital marketing for businesses of every size. South Africa first.</p><p style="margin-top:16px"><a href="https://wa.me/27659676396" target="_blank" rel="noopener noreferrer" style="display:inline;color:#fff">WhatsApp 065 967 6396</a><br><a href="mailto:iverny26@gmail.com" style="display:inline;color:#fff">iverny26@gmail.com</a></p></div>
       <div><h4>Services</h4><a href="services.html">Websites</a><a href="services.html">Google &amp; SEO</a><a href="services.html">Advertising</a><a href="services.html">Website care</a><a href="services.html">Automation</a></div>
       <div><h4>Websites for</h4><a href="index.html#websites">Startups</a><a href="index.html#websites">Small businesses</a><a href="index.html#websites">Growing companies</a><a href="index.html#websites">Established businesses</a></div>
-      <div><h4>Company</h4><a href="about.html">About</a><a href="about.html#work">Our work</a><a href="pricing.html">Pricing</a><a href="pricing.html#faq">FAQ</a><a href="contact.html">Contact</a></div>
+      <div><h4>Company</h4><a href="about.html">About</a><a href="work.html">Our work</a><a href="pricing.html">Pricing</a><a href="pricing.html#faq">FAQ</a><a href="contact.html">Contact</a></div>
     </div>
     <div class="fbot"><span>© 2026 Iverflow Global</span><span><a href="privacy.html">Privacy notice (POPIA)</a></span></div>
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/27659676396" rel="noopener" aria-label="Chat with Iverflow on WhatsApp"><svg><use href="#i-wa"/></svg><span>Chat on WhatsApp</span></a>
+<a class="wa" href="https://wa.me/27659676396" target="_blank" rel="noopener noreferrer" aria-label="Chat with Iverflow on WhatsApp"><svg><use href="#i-wa"/></svg><span>Chat on WhatsApp</span></a>
 
 <script src="js/site.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
