@@ -1,18 +1,31 @@
 # Iverflow Global website
 
-A one-page website for Iverflow Global, a web design and digital marketing studio for startups, small businesses and established companies.
+A website for Iverflow Global, a web design and digital marketing studio for startups, small businesses and established companies.
 
-Files
-- index.html          The whole site: HTML, CSS and JavaScript in one file.
-- img/devices.jpg     Hero image (laptop and phones).
-- img/soft.jpg, img/code.jpg, img/cloud.jpg  Design / Develop / Grow images.
-- img/iverflow-logo.svg  Original logo file (the site uses an inline gradient copy of it).
-- img/brand/          Logo variants (gradient, black, white, pink, blue, orange) and colour palette.
+Pages
+- index.html        Home
+- services.html     Services, how we work, who we help
+- pricing.html      Packages and pricing, FAQ
+- about.html        About us, why Iverflow, our work
+- contact.html      Free website check form and contact details
+- thank-you.html    Shown after the form is sent
+- privacy.html      Privacy policy
+- 404.html          "Page not found" (set it as the 404 page on your host)
+
+Other files
+- css/site.css, js/site.js   Shared styles and scripts used by every page.
+- src/                       The building blocks the pages are made from.
+- build.py                   Rebuilds every page and sitemap.xml from src/.
+- img/                       Images, logo and brand files.
+
+Editing: change a file in src/ (for example src/sections/pricing.html), then run
+  python3 build.py
+to regenerate all pages. The generated .html files are what you upload.
 
 Brand colours: blue #316AF9, pink #FF25A4, orange #FF954F, near-black #000E17.
 
-To view: open index.html in any browser.
-To go live: upload index.html and the img folder to any web host
+To view: open index.html in any browser (the form only sends from the live site).
+To go live: upload everything except src/ and build.py to any web host
 (Netlify, Vercel, cPanel hosting, GitHub Pages), keeping the same folder layout.
 Fonts load from Google Fonts, so the page needs an internet connection to look right.
 
@@ -24,7 +37,7 @@ also gets a one-tap "Send on WhatsApp" button (065 967 6396). If FormSubmit can'
 reached, the visitor is offered WhatsApp and email buttons instead.
 
 Automatic WhatsApp alerts (CallMeBot): get your free API key from CallMeBot
-(callmebot.com, "Free WhatsApp API"), then in index.html find
+(callmebot.com, "Free WhatsApp API"), then in js/site.js find
 const CALLMEBOT_KEY=''; and paste the key between the quotes. Every form
 submission will then also arrive on WhatsApp at 065 967 6396. The key is visible
 in the page's code, so anyone who finds it could only send messages to your own
@@ -35,13 +48,12 @@ and swap in a higher-resolution copy (same filename) for sharper display.
 
 SEO and sharing
 - Page title, meta description, Open Graph and Twitter tags, and structured data
-  (ProfessionalService and FAQPage) are in the <head> of index.html.
+  (ProfessionalService and FAQPage) are in the <head> of every page.
 - favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png and
   site.webmanifest give the site its browser tab and home-screen icons.
 - og-image.jpg (1200x630) is the preview picture shown when the link is shared.
 
-After you deploy, replace YOUR-DOMAIN with your real address in:
-- index.html (canonical, og:url, og:image, twitter:image)
-- sitemap.xml
-- robots.txt (then uncomment the Sitemap line)
+After you deploy, set your real address in build.py (DOMAIN = "https://...") and run
+python3 build.py, which updates every page and sitemap.xml. Also replace YOUR-DOMAIN in
+robots.txt and uncomment the Sitemap line.
 Then submit the sitemap in Google Search Console.

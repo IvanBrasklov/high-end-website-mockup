@@ -1,0 +1,44 @@
+<section class="contact band dark" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="kick">Free website check</div>
+      <h2>Tell us a little about your business.</h2>
+      <p class="lead">Let us know what you do, where you work and what you'd like help with. We'll review your needs and come back with a practical next step.</p>
+      <div class="ask">
+        <div><svg><use href="#i-check"/></svg>A look at your current website and Google profile</div>
+        <div><svg><use href="#i-check"/></svg>Honest observations in plain language</div>
+        <div><svg><use href="#i-check"/></svg>A recommended next step, with a price</div>
+      </div>
+      <div class="ct">
+        <span>Prefer to message us directly?</span>
+        <a href="https://wa.me/27659676396" rel="noopener">WhatsApp: 065 967 6396</a>
+        <a href="mailto:iverny26@gmail.com">Email: iverny26@gmail.com</a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Business name<input id="f-biz" name="business" autocomplete="organization" required></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Phone or WhatsApp<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+      <label>Website <small>(optional)</small><input id="f-web" name="website" placeholder="yourbusiness.co.za"></label>
+      <label>Town or service area<input id="f-area" name="area" placeholder="e.g. Somerset West, Helderberg"></label>
+      <fieldset class="full"><legend>What do you need help with?</legend>
+        <div class="need">
+          <label><input type="checkbox" id="n-web" name="need" value="Website">A website</label>
+          <label><input type="checkbox" id="n-goog" name="need" value="Google">Google visibility</label>
+          <label><input type="checkbox" id="n-care" name="need" value="Care">Website care</label>
+          <label><input type="checkbox" id="n-ads" name="need" value="Ads">Advertising</label>
+          <label><input type="checkbox" id="n-enq" name="need" value="Enquiries">Enquiries</label>
+          <label><input type="checkbox" id="n-brand" name="need" value="Branding">Branding</label>
+        </div>
+      </fieldset>
+      <label class="full">Approximate budget <small>(optional)</small>
+        <select id="f-budget" name="budget"><option value="">Not sure yet</option><option>R2,000 – R5,000</option><option>R5,000 – R10,000</option><option>R10,000 – R18,000</option><option>R18,000 – R30,000</option><option>R30,000+</option><option>Monthly plan</option></select>
+      </label>
+      <label class="full">Anything else?<textarea id="f-msg" name="message" placeholder="What you do, what's working, what isn't…"></textarea></label>
+      <button class="btn p" type="submit" id="f-go">Request my free check <svg><use href="#i-arrow"/></svg></button>
+      <p class="fmsg" id="fmsg">Your request is emailed straight to Iverflow, and you can send it on WhatsApp (065 967 6396) in one tap. We only use your details to reply.</p>
+      <div class="send" id="send" hidden><a class="btn wb" id="s-wa" rel="noopener"><svg><use href="#i-wa"/></svg>Send on WhatsApp</a><a class="btn o" id="s-mail"><svg><use href="#i-mail"/></svg>Send by email</a></div>
+    </form>
+  </div>
+</section>
