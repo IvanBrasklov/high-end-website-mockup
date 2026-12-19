@@ -23,6 +23,13 @@ once, and every request after that arrives automatically. After sending, the vis
 also gets a one-tap "Send on WhatsApp" button (065 967 6396). If FormSubmit can't be
 reached, the visitor is offered WhatsApp and email buttons instead.
 
+Automatic WhatsApp alerts (CallMeBot): get your free API key from CallMeBot
+(callmebot.com, "Free WhatsApp API"), then in index.html find
+const CALLMEBOT_KEY=''; and paste the key between the quotes. Every form
+submission will then also arrive on WhatsApp at 065 967 6396. The key is visible
+in the page's code, so anyone who finds it could only send messages to your own
+WhatsApp; you can get a new key from CallMeBot at any time.
+
 Hero image: check you hold a licence for the full-size version before launch,
 and swap in a higher-resolution copy (same filename) for sharper display.
 
