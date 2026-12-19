@@ -54,7 +54,6 @@ SEO and sharing
   site.webmanifest give the site its browser tab and home-screen icons.
 - og-image.jpg (1200x630) is the preview picture shown when the link is shared.
 
-After you deploy, set your real address in build.py (DOMAIN = "https://...") and run
-python3 build.py, which updates every page and sitemap.xml. Also replace YOUR-DOMAIN in
-robots.txt and uncomment the Sitemap line.
+The site address (https://iverflowglobal.co.za) is set in build.py (DOMAIN) and used in
+every page, sitemap.xml and robots.txt. If it ever changes, edit DOMAIN and run python3 build.py.
 Then submit the sitemap in Google Search Console.

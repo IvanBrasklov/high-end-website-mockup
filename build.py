@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
-DOMAIN = "https://YOUR-DOMAIN"  # replace with your real address after you deploy, then rebuild
+DOMAIN = "https://iverflowglobal.co.za"  # replace with your real address after you deploy, then rebuild
 
 def part(name):
     return (SRC / name).read_text()
@@ -175,7 +175,7 @@ def sitemap():
     urls = [p for p in PAGES if not p.get("noindex")]
     rows = "\n".join(f"  <url><loc>{DOMAIN}/{'' if p['file'] == 'index.html' else p['file']}</loc></url>" for p in urls)
     (ROOT / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Replace YOUR-DOMAIN in build.py with your real address, then run python3 build.py. -->\n'
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n')
 
 if __name__ == "__main__":

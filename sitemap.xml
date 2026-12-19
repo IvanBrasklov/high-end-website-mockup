@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace YOUR-DOMAIN in build.py with your real address, then run python3 build.py. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-DOMAIN/</loc></url>
-  <url><loc>https://YOUR-DOMAIN/services.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN/pricing.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN/about.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN/work.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN/contact.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN/privacy.html</loc></url>
+  <url><loc>https://iverflowglobal.co.za/</loc></url>
+  <url><loc>https://iverflowglobal.co.za/services.html</loc></url>
+  <url><loc>https://iverflowglobal.co.za/pricing.html</loc></url>
+  <url><loc>https://iverflowglobal.co.za/about.html</loc></url>
+  <url><loc>https://iverflowglobal.co.za/work.html</loc></url>
+  <url><loc>https://iverflowglobal.co.za/contact.html</loc></url>
+  <url><loc>https://iverflowglobal.co.za/privacy.html</loc></url>
 </urlset>
