@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# After you deploy, uncomment the next line and replace YOUR-DOMAIN:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
