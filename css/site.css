@@ -30,7 +30,7 @@ img,svg{max-width:100%}
 
 /* nav */
 header{position:sticky;top:0;z-index:50;background:rgba(0,14,23,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:#f5eff8}
-header .wrap{display:flex;align-items:center;gap:24px;height:72px;padding-inline:max(5vw,16px)}
+header{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}header .wrap{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:block;width:150px;color:var(--pink);flex:none;--iv:#316AF9;--fl:url(#lg)}
 .logo svg{display:block;width:100%;height:auto}
 nav{display:flex;gap:4px;margin-inline-start:auto}
