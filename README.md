@@ -16,10 +16,12 @@ To go live: upload index.html and the img folder to any web host
 (Netlify, Vercel, cPanel hosting, GitHub Pages), keeping the same folder layout.
 Fonts load from Google Fonts, so the page needs an internet connection to look right.
 
-Contact form: when a visitor submits, the page builds their request and offers
-"Send on WhatsApp" (065 967 6396) and "Send by email" (iverny26@gmail.com).
-To receive submissions automatically instead, connect the form to a service
-such as Formspree, Netlify Forms or Webflow forms.
+Contact form: submissions are emailed automatically to iverny26@gmail.com through
+FormSubmit (formsubmit.co, free, no account). The very first submission from the live
+site triggers an activation email from FormSubmit to that inbox: click the link in it
+once, and every request after that arrives automatically. After sending, the visitor
+also gets a one-tap "Send on WhatsApp" button (065 967 6396). If FormSubmit can't be
+reached, the visitor is offered WhatsApp and email buttons instead.
 
 Hero image: check you hold a licence for the full-size version before launch,
 and swap in a higher-resolution copy (same filename) for sharper display.

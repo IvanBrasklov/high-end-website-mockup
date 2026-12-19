@@ -362,7 +362,8 @@ legend{font-size:14px;font-weight:600;color:#3e3445;margin-bottom:8px}
 .need input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .need label:has(input:checked){background:#000E17;color:#fff;border-color:#000E17}
 .need label:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
-form .btn{justify-self:start}
+form .btn{grid-column:1/-1;width:100%;min-height:58px;font-size:17px}
+form .btn[disabled]{opacity:.7;cursor:progress}
 .fmsg{grid-column:1/-1;font-size:14px;color:#5d5264}
 .fmsg.ok{background:#fff0f8;border-radius:14px;padding:14px 16px;color:#000E17}
 @media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -382,8 +383,9 @@ footer .big svg{display:block;width:100%;height:auto}
 .wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;background:#25d366;color:#05301a;font-weight:700;text-decoration:none;box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
 .wa svg{width:24px;height:24px}
 @media(max-width:600px){.wa span{display:none}.wa{padding:0 16px}}
-.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.send[hidden]{display:none}
+.send{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.send .btn{width:100%}
+.send[hidden],.send [hidden]{display:none}
 .send a{color:#000E17}
 .send .wb{background:#25d366;color:#05301a}
 .ct{margin-top:28px;display:grid;gap:8px;font-size:15px}
@@ -739,7 +741,7 @@ footer .big svg{display:block;width:100%;height:auto}
       </label>
       <label class="full">Anything else?<textarea id="f-msg" name="message" placeholder="What you do, what's working, what isn't…"></textarea></label>
       <button class="btn p" type="submit" id="f-go">Request my free check <svg><use href="#i-arrow"/></svg></button>
-      <p class="fmsg" id="fmsg">Your request goes to Iverflow on WhatsApp (065 967 6396) or by email (iverny26@gmail.com). We only use your details to reply.</p>
+      <p class="fmsg" id="fmsg">Your request is emailed straight to Iverflow, and you can send it on WhatsApp (065 967 6396) in one tap. We only use your details to reply.</p>
       <div class="send" id="send" hidden><a class="btn wb" id="s-wa" rel="noopener"><svg><use href="#i-wa"/></svg>Send on WhatsApp</a><a class="btn o" id="s-mail"><svg><use href="#i-mail"/></svg>Send by email</a></div>
     </form>
   </div>
@@ -868,18 +870,35 @@ tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;c
 tab(keys[0]);
 
 /* form */
-const form=$('#form'),msg=$('#fmsg');
-form.addEventListener('submit',e=>{e.preventDefault();
- const miss=['f-name','f-biz','f-email'].filter(id=>!document.getElementById(id).value.trim());
- if(miss.length){msg.className='fmsg';msg.textContent='Please add your name, business name and email.';document.getElementById(miss[0]).focus();return}
+const form=$('#form'),msg=$('#fmsg'),go=$('#f-go'),goTxt=go.innerHTML;
+form.addEventListener('submit',async e=>{e.preventDefault();
  const g=id=>document.getElementById(id).value.trim();
+ const miss=['f-name','f-biz','f-email'].filter(id=>!g(id));
+ if(miss.length){msg.className='fmsg';msg.textContent='Please add your name, business name and email.';document.getElementById(miss[0]).focus();return}
  const needs=[...form.querySelectorAll('input[name=need]:checked')].map(x=>x.value).join(', ');
- const lines=[['Name',g('f-name')],['Business',g('f-biz')],['Email',g('f-email')],['Phone/WhatsApp',g('f-tel')],['Website',g('f-web')],['Area',g('f-area')],['Needs help with',needs],['Budget',g('f-budget')],['Message',g('f-msg')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]);
- const body='Hi Iverflow, I\'d like a free website check.\n\n'+lines.join('\n');
+ const rows=[['Name',g('f-name')],['Business',g('f-biz')],['Email',g('f-email')],['Phone/WhatsApp',g('f-tel')],['Website',g('f-web')],['Area',g('f-area')],['Needs help with',needs],['Budget',g('f-budget')],['Message',g('f-msg')]].filter(x=>x[1]);
+ const body='Hi Iverflow, I\'d like a free website check.\n\n'+rows.map(x=>x[0]+': '+x[1]).join('\n');
  $('#s-wa').href='https://wa.me/27659676396?text='+encodeURIComponent(body);
  $('#s-mail').href='mailto:iverny26@gmail.com?subject='+encodeURIComponent('Free website check: '+g('f-biz'))+'&body='+encodeURIComponent(body);
+ go.disabled=true;go.textContent='Sending…';
+ let sent=false;
+ try{
+  const data=Object.fromEntries(rows);
+  Object.assign(data,{_subject:'New free website check: '+g('f-biz'),_replyto:g('f-email'),_template:'table',_captcha:'false'});
+  const res=await fetch('https://formsubmit.co/ajax/iverny26@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const j=await res.json().catch(()=>({}));
+  sent=res.ok&&String(j.success)==='true';
+ }catch(err){}
+ go.disabled=false;go.innerHTML=goTxt;
  $('#send').hidden=false;
- msg.className='fmsg ok';msg.textContent='Thanks, '+g('f-name')+'. Your request is ready. Choose WhatsApp or email below to send it to Iverflow; nothing is sent until you do.';
+ if(sent){
+  $('#s-mail').hidden=true;
+  msg.className='fmsg ok';msg.textContent='Thanks, '+g('f-name')+'. Your request has been emailed to Iverflow. For a faster reply, send it on WhatsApp too.';
+  form.reset();
+ }else{
+  $('#s-mail').hidden=false;
+  msg.className='fmsg ok';msg.textContent='Thanks, '+g('f-name')+'. We couldn\'t send it automatically just now, so please send it on WhatsApp or by email below.';
+ }
  $('#s-wa').focus();
 });
 form.addEventListener('input',()=>{$('#send').hidden=true});
