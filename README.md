@@ -1,6 +1,6 @@
 # Iverflow Global website
 
-A one-page website for Iverflow Global, a web design and digital marketing studio for South African tradespeople and growing businesses.
+A one-page website for Iverflow Global, a web design and digital marketing studio for startups, small businesses and established companies.
 
 Files
 - index.html          The whole site: HTML, CSS and JavaScript in one file.
