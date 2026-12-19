@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iverflow Global | Websites, SEO &amp; Digital Marketing</title>
-<meta name="claude:search" content="A full homepage mock-up for Iverflow Global, a South African web design and digital marketing studio for startups, small businesses and established companies. Visitors browse services, a portfolio of client websites, a live preview of a website for each business type, pricing tabs, a plain-language glossary, FAQs and a contact form that sends requests by WhatsApp or email. Near-black navy brand look with a blue, pink and orange gradient with a glowing laptop-and-phones hero image, phone mock-up and flowing blue-to-orange line, with Design, Develop and Grow image cards. Agency landing page, small-business website design.">
+<meta name="claude:search" content="A full homepage mock-up for Iverflow Global, a South African web design and digital marketing studio for startups, small businesses and established companies, with animated floating shapes. Visitors browse services, a portfolio of client websites, a live preview of a website for each business type, pricing tabs, a plain-language glossary, FAQs and a contact form that sends requests by WhatsApp or email. Near-black navy brand look with a blue, pink and orange gradient with a glowing laptop-and-phones hero image, phone mock-up and flowing blue-to-orange line, with Design, Develop and Grow image cards. Agency landing page, small-business website design.">
 <meta name="description" content="Iverflow Global builds professional websites, improves Google visibility and runs practical digital marketing for startups, small businesses and established companies in South Africa. Websites from R2,000.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#000E17">
@@ -54,7 +54,7 @@ img,svg{max-width:100%}
 .dark{background:var(--deep);color:#f5eff8;color-scheme:dark}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:62ch}
 .dark .lead{color:#c9bccf}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.p{background:var(--grad) 0 0/140% 100% no-repeat border-box;color:#000E17;transition:transform .2s,background-position .4s}
 .btn.p:hover{background-position:100% 0}
@@ -94,9 +94,9 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .screen .sb{display:flex;justify-content:space-between;padding:8px 16px 4px;font-weight:700;font-size:10px}
 .screen .top{display:flex;align-items:center;gap:6px;padding:6px 12px;font-weight:800;font-stretch:110%;font-size:12px}
 .screen .top i{width:18px;height:18px;border-radius:6px;background:#f2a531;display:inline-block}
-.screen .ph{margin:4px 10px;border-radius:14px;height:34%;background:linear-gradient(160deg,#f5b84a,#e0792c);position:relative;overflow:hidden}
+.screen .ph{margin:4px 10px;border-radius:14px;height:34%;min-height:64px;background:linear-gradient(160deg,#f5b84a,#e0792c);position:relative;overflow:hidden}
 .screen .ph svg{position:absolute;inset:auto 0 0 0;width:100%}
-.screen .ph b{position:absolute;left:10px;top:10px;color:#fff;font-size:15px;line-height:1.05;font-stretch:112%;max-width:80%}
+.screen .ph b{position:absolute;left:10px;top:10px;color:#fff;font-size:clamp(11px,1.1vw,15px);line-height:1.05;font-stretch:112%;max-width:80%}
 .screen .row{display:flex;gap:6px;padding:8px 10px 4px}
 .screen .row span{flex:1;text-align:center;padding:7px 0;border-radius:9px;font-weight:700;font-size:10px}
 .screen .row span:first-child{background:#000E17;color:#fff}.screen .row span:last-child{background:#25d366;color:#05301a}
@@ -117,7 +117,48 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tag{position:absolute;right:4%;bottom:5%;font-size:13px;color:#ffe1f1;background:rgba(0,14,23,.55);padding:5px 12px;border-radius:999px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap>div:first-child{padding-bottom:0}.scene{margin:12px calc(-1*max(5vw,16px)) 40px 0}.phone{bottom:0}.hv{width:100%;height:52%;top:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}}
 @media(max-width:600px){.float{font-size:11px;padding:10px 12px}.f1{width:54%;top:auto;bottom:4%;right:4%}.f1 b{font-size:13px}.f2{top:0;right:4%;width:50%}.f2 .av{display:none}.phone{width:40%;bottom:-6%}.tag{display:none}}
-@media(prefers-reduced-motion:no-preference){.f1{animation:bob 7s ease-in-out infinite}.f2{animation:bob 7s ease-in-out -3.5s infinite}@keyframes bob{50%{transform:translateY(-10px)}}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* floating shapes */
+.band{position:relative;isolation:isolate;overflow:clip}
+.shp{position:absolute;z-index:-1;pointer-events:none;opacity:var(--o,.45)}
+.shp svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:700px){.shp:nth-of-type(n+5){display:none}.shp{scale:.7}}
+@media(prefers-reduced-motion:no-preference){
+ .shp{animation:fl var(--d) ease-in-out infinite alternate}
+ .shp svg{animation:sp var(--r) linear infinite var(--dir)}
+ @keyframes fl{to{transform:translate(var(--x),var(--y))}}
+ @keyframes sp{to{transform:rotate(360deg)}}
+}
+/* hero motion */
+.orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.o1{width:520px;height:520px;left:-160px;top:-120px;background:radial-gradient(closest-side,rgba(49,106,249,.38),transparent)}
+.o2{width:460px;height:460px;left:30%;bottom:-200px;background:radial-gradient(closest-side,rgba(255,37,164,.28),transparent)}
+.f2 .av{position:relative}
+.ping{position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;opacity:0}
+.hero h1 .ln{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ .hero h1 .ln{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+ .hero h1 .ln:nth-child(2){animation-delay:.12s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
+ .hero .lead,.hero .acts,.hero .note{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+ .hero .lead{animation-delay:.36s}.hero .acts{animation-delay:.46s}.hero .note{animation-delay:.56s}
+ @keyframes rise{from{opacity:0;transform:translateY(28px)}}
+ .hv{animation:drift 24s ease-in-out infinite alternate;transform-origin:70% 50%}
+ @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+ .o1{animation:orb1 18s ease-in-out infinite alternate}.o2{animation:orb2 22s ease-in-out infinite alternate}
+ @keyframes orb1{to{transform:translate(180px,120px)}}@keyframes orb2{to{transform:translate(-220px,-140px)}}
+ .phone{animation:pin .9s .3s cubic-bezier(.2,.8,.2,1) both,ph 8s 1.2s ease-in-out infinite}
+ @keyframes pin{from{opacity:0;transform:translateY(60px) rotate(-4deg)}}
+ @keyframes ph{50%{transform:translateY(-12px) rotate(-1deg)}}
+ .f1{animation:pop .7s .9s cubic-bezier(.3,1.4,.5,1) both,bob 7s 1.6s ease-in-out infinite}
+ .f2{animation:pop .7s 1.4s cubic-bezier(.3,1.4,.5,1) both,bob 7s 2.1s ease-in-out infinite}
+ @keyframes pop{from{opacity:0;transform:scale(.85) translateY(16px)}}
+ .ping{animation:ping 2.4s 2s ease-out infinite}
+ @keyframes ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+ .hero .btn.p{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%),var(--grad);background-size:250% 100%,140% 100%;background-repeat:no-repeat;background-origin:border-box;animation:shine 4.5s 2s ease-in-out infinite}
+ @keyframes shine{0%{background-position:130% 0,0 0}40%,100%{background-position:-60% 0,0 0}}
+}
+
 
 /* marquee */
 .marq{background:var(--grad);color:#000E17;overflow:hidden;padding:18px 0;font-stretch:118%;font-weight:800;font-size:clamp(20px,2.4vw,28px)}
@@ -356,6 +397,7 @@ footer .big svg{display:block;width:100%;height:auto}
 <defs>
 <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="-94" y1="0" x2="940" y2="0"><stop offset="0" stop-color="#316AF9"/><stop offset=".46" stop-color="#FF25A4"/><stop offset="1" stop-color="#FF954F"/></linearGradient>
 <symbol id="logo" viewBox="50 44 1810 272"><path d="M-201.626-143.5l-1.836,1.836V111.722l1.836,1.836h47.739l1.836-1.836V-141.664l-1.836-1.836Zm67.937,0-1.836,1.836,97.315,253.386,1.836,1.836H15.036l1.836-1.836,97.315-253.386-1.836-1.836H57.267l-1.836,1.836-66.1,178.1-66.1-178.1-1.836-1.836Zm266.238,0-1.836,1.836V111.722l1.836,1.836H308.816l1.836-1.836V63.983l-1.836-1.836H182.124V5.226h89.97L273.930,3.39V-44.349l-1.836-1.836h-89.97v-45.9h123.02l1.836-1.836v-47.739l-1.836-1.836Zm203.81,0-1.836,1.836V111.722l1.836,1.836H384.1l1.836-1.836V10.735h18.361l77.117,100.987,1.836,1.836H542l1.836-1.836L455.706-5.79C477.740-16.807,492.429-37,492.429-66.383c0-42.231-33.050-77.117-88.134-77.117Zm49.575,51.412h18.361c18.361,0,31.214,7.344,31.214,25.706s-12.853,25.706-31.214,25.706H385.934Z" transform="translate(256.656 194.443)" style="fill:var(--iv,currentColor)"/><path d="M-92.635-42.4l-1.835,1.835V212.609l1.835,1.835h47.7l1.835-1.835V109.871H43.125l1.835-1.835v-47.7L43.125,58.5H-43.1V8.968H76.148l1.835-1.835v-47.7L76.148-42.4Zm196.3,0-1.835,1.835V212.609l1.835,1.835H250.435l1.835-1.835v-47.7l-1.835-1.835H153.2V-40.567L151.366-42.4Zm278.859-5.5c-75.219,0-135.76,58.707-135.76,133.926s60.542,133.926,135.760,133.926,135.760-58.707,135.760-133.926S457.745-47.9,382.526-47.9Zm0,53.2c44.03,0,78.888,34.858,78.888,80.723s-34.857,80.723-78.888,80.723-78.888-34.857-78.888-80.723S338.5,5.3,382.526,5.3Zm139.43-47.7-1.835,1.835,89.9,253.176,1.835,1.835H663.22l1.835-1.835L714.588,60.337l49.534,152.272,1.835,1.835h51.369l1.835-1.835,89.9-253.176L907.221-42.4H852.183l-1.835,1.835L791.642,137.39,742.107-36.9l-1.835-1.835H688.9L687.069-36.9,637.535,137.39,578.828-40.567,576.993-42.4ZM890.71,163.075l-1.835,1.835v47.7l1.835,1.835h47.7l1.835-1.835v-47.7l-1.835-1.835Z" transform="translate(916.091 93.357)" style="fill:var(--fl,currentColor)"/></symbol>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#316AF9"/><stop offset=".5" stop-color="#FF25A4"/><stop offset="1" stop-color="#FF954F"/></linearGradient>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -397,10 +439,11 @@ footer .big svg{display:block;width:100%;height:auto}
 
 <main id="top">
 <section class="hero band">
-  <img class="hv" src="img/devices.jpg" width="689" height="360" alt="">
+  <img class="hv" src="img/devices.jpg" width="2756" height="1440" alt="">
+  <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
   <div class="wrap">
     <div>
-      <h1>Get seen. Look professional. Grow your business.</h1>
+      <h1><span class="ln">Get seen.</span> <span class="ln">Look professional.</span> <span class="ln">Grow your business.</span></h1>
       <p class="lead">Whether you're a startup, a small business or an established company, your customers should be able to find you, see what you do and contact you with confidence. Iverflow Global helps make that happen with professional websites, Google visibility and practical digital marketing.</p>
       <div class="acts">
         <a class="btn p" href="#contact">Get a free business website check <svg><use href="#i-arrow"/></svg></a>
@@ -439,7 +482,7 @@ footer .big svg{display:block;width:100%;height:auto}
         <div class="bt"><span>Website</span><span>Call</span><span>Directions</span></div>
       </div>
       <div class="float f2" aria-hidden="true">
-        <div class="av"><svg><use href="#i-talk"/></svg></div>
+        <div class="av"><svg><use href="#i-talk"/></svg><i class="ping"></i></div>
         <div><b>New enquiry</b><small>via your website</small>Hi, I'd like a quote for your services. When can we chat?</div>
       </div>
     </div>
@@ -480,10 +523,10 @@ footer .big svg{display:block;width:100%;height:auto}
     </div>
     <div class="grid3">
       <article class="sc"><div class="ic"><svg><use href="#i-web"/></svg></div><h3>Professional websites</h3><p>A clear, modern website that explains what you do, shows your work and makes it easy for customers to contact you.</p><div class="fr"><span>From</span><b>R2,000 once-off</b></div></article>
-      <article class="sc"><div class="ic"><svg><use href="#i-pin"/></svg></div><h3>Get found on Google</h3><p>Help nearby customers discover your business when they search for the services you provide.</p><div class="fr"><span>From</span><b>R1,500 once-off</b></div></article>
+      <article class="sc"><div class="ic"><svg><use href="#i-pin"/></svg></div><h3>Get found on Google</h3><p>Help nearby customers discover your business when they search for the services you provide.</p><div class="fr"><span>From</span><b>R800</b></div></article>
       <article class="sc"><div class="ic"><svg><use href="#i-care"/></svg></div><h3>Website updates and care</h3><p>Keep your website current with agreed updates, new photos, service changes and important business information.</p><div class="fr"><span>From</span><b>R650 / month</b></div></article>
-      <article class="sc"><div class="ic"><svg><use href="#i-ads"/></svg></div><h3>Online advertising</h3><p>Reach more of the right people through Google and social media advertising, with clear budgets and reporting.</p><div class="fr"><span>From</span><b>R2,500 setup</b></div></article>
-      <article class="sc"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>Enquiries and follow-ups</h3><p>Make it easier to receive, organise and respond to customer enquiries using practical forms and automation.</p><div class="fr"><span>From</span><b>R2,500</b></div></article>
+      <article class="sc"><div class="ic"><svg><use href="#i-ads"/></svg></div><h3>Online advertising</h3><p>Reach more of the right people through Google and social media advertising, with clear budgets and reporting.</p><div class="fr"><span>From</span><b>R1,000</b></div></article>
+      <article class="sc"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>Enquiries and follow-ups</h3><p>Make it easier to receive, organise and respond to customer enquiries using practical forms and automation.</p><div class="fr"><span>From</span><b>R1,500</b></div></article>
       <article class="sc"><div class="ic"><svg><use href="#i-brand"/></svg></div><h3>Branding and content</h3><p>Present your business consistently with professional visuals, useful words and content that explains your services.</p><div class="fr"><span>Pricing</span><b>Scoped per project</b></div></article>
     </div>
   </div>
@@ -531,7 +574,7 @@ footer .big svg{display:block;width:100%;height:auto}
     </div>
     <div>
       <div class="browser">
-        <div class="bbar"><i></i><i></i><i></i><span id="url">lumen.co.za</span></div>
+        <div class="bbar"><i></i><i></i><i></i><span id="url">delroy.co.za</span></div>
         <div class="site" id="site"></div>
       </div>
       <p class="fine">Pick a business type to preview a concept layout. Business names are made-up samples.</p>
@@ -722,6 +765,39 @@ footer .big svg{display:block;width:100%;height:auto}
 {
 const $=s=>document.querySelector(s);
 
+
+/* floating shapes */
+{
+const P={
+ ring:'<circle cx="50" cy="50" r="38" fill="none" stroke="C" stroke-width="7"/>',
+ sq:'<rect x="20" y="20" width="60" height="60" rx="8" fill="none" stroke="C" stroke-width="7"/>',
+ tri:'<path d="M50 14L87 80H13Z" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>',
+ plus:'<path d="M50 18V82M18 50H82" stroke="C" stroke-width="11" stroke-linecap="round"/>',
+ line:'<path d="M8 50H92" stroke="C" stroke-width="7" stroke-linecap="round"/>',
+ arc:'<path d="M12 62A38 38 0 0 1 88 62" fill="none" stroke="C" stroke-width="9" stroke-linecap="round"/>',
+ wave:'<path d="M4 50Q19 22 34 50T64 50T94 50" fill="none" stroke="C" stroke-width="7" stroke-linecap="round"/>',
+ dot:'<circle cx="50" cy="50" r="22" fill="C"/>',
+ grid:[0,1,2,3].map(i=>[0,1,2,3].map(j=>`<circle cx="${14+i*24}" cy="${14+j*24}" r="5" fill="C"/>`).join('')).join(''),
+ hex:'<path d="M50 10L85 30V70L50 90L15 70V30Z" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>'
+};
+const kinds=Object.keys(P),brand=['#316AF9','#FF25A4','#FF954F','url(#sg)'];
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+document.querySelectorAll('.band').forEach((sec,si)=>{
+ const dark=sec.matches('.hero,.dark,.trio,footer'),grad=sec.matches('.about');
+ const cols=grad?['#ffffff','#000E17']:brand;
+ const n=sec.matches('.hero')?6:8;
+ let h='';
+ for(let k=0;k<n;k++){
+  const kind=kinds[Math.floor(rnd()*kinds.length)],c=cols[Math.floor(rnd()*cols.length)];
+  const edge=k%2?86+rnd()*12:-4+rnd()*14, mid=k===n-1;
+  const x=mid?30+rnd()*40:edge, y=4+rnd()*86, sz=Math.round(36+rnd()*(kind==='grid'||kind==='wave'?90:70));
+  const o=(grad?.3:dark?.65:.55)*(mid?.6:1);
+  h+=`<span class="shp" aria-hidden="true" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${sz}px;height:${sz}px;--o:${o.toFixed(2)};--d:${(9+rnd()*10).toFixed(1)}s;--r:${(16+rnd()*30).toFixed(1)}s;--dir:${rnd()<.5?'normal':'reverse'};--x:${Math.round(rnd()*60-30)}px;--y:${Math.round(rnd()*60-30)}px"><svg viewBox="0 0 100 100">${P[kind].replaceAll('C',c)}</svg></span>`;
+ }
+ sec.insertAdjacentHTML('afterbegin',h);
+});
+}
+
 /* menu */
 const menu=$('#menu'),nav=$('#nav');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
@@ -729,10 +805,10 @@ nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove
 
 /* trade preview */
 const trades=[
- {k:'Startup',n:'Lumen',u:'lumen.co.za',c:'#316AF9',c2:'#1d3fa8',h:'Launch with a site that looks ready.',p:'A sharp first impression for early customers, partners and investors, with sign-ups built in.',s:['Product','How it works','Pricing','Sign up','Contact'],al:'Reach',a:'Nationwide and online'},
- {k:'Small business',n:'Nandi & Co.',u:'nandiandco.co.za',c:'#FF25A4',c2:'#b3126f',h:'Easy to find. Easy to choose.',p:'Your services, your story and a quick way to get in touch, all in one professional place.',s:['Services','About us','Our work','Reviews','Contact'],al:'Areas we cover',a:'Cape Town and surrounds'},
- {k:'Growing company',n:'Northgate',u:'northgate.co.za',c:'#FF954F',c2:'#c4581b',h:'Ready for the next stage of growth.',p:'More pages, more services and campaigns that bring in steady enquiries as you expand.',s:['Services','Locations','Case studies','Careers','Get a quote'],al:'Locations',a:'Johannesburg, Pretoria, Durban'},
- {k:'Established business',n:'Meridian Group',u:'meridiangroup.co.za',c:'#2a3f6b',c2:'#000E17',h:'A presence that matches your reputation.',p:'A polished, well-structured website with integrations, reporting and dependable ongoing support.',s:['Divisions','Services','Insights','Careers','Contact'],al:'Offices',a:'Cape Town, Johannesburg, Durban'}
+ {k:'Startup',n:'Delroy',u:'delroy.co.za',c:'#316AF9',c2:'#1d3fa8',h:'Launch with a site that looks ready.',p:'A sharp first impression for early customers, partners and investors, with sign-ups built in.',s:['Product','How it works','Pricing','Sign up','Contact'],al:'Reach',a:'Nationwide and online'},
+ {k:'Small business',n:'Delroy',u:'delroy.co.za',c:'#FF25A4',c2:'#b3126f',h:'Easy to find. Easy to choose.',p:'Your services, your story and a quick way to get in touch, all in one professional place.',s:['Services','About us','Our work','Reviews','Contact'],al:'Areas we cover',a:'Cape Town and surrounds'},
+ {k:'Growing company',n:'Delroy',u:'delroy.co.za',c:'#FF954F',c2:'#c4581b',h:'Ready for the next stage of growth.',p:'More pages, more services and campaigns that bring in steady enquiries as you expand.',s:['Services','Locations','Case studies','Careers','Get a quote'],al:'Locations',a:'Johannesburg, Pretoria, Durban'},
+ {k:'Established business',n:'Delroy',u:'delroy.co.za',c:'#2a3f6b',c2:'#000E17',h:'A presence that matches your reputation.',p:'A polished, well-structured website with integrations, reporting and dependable ongoing support.',s:['Divisions','Services','Insights','Careers','Contact'],al:'Offices',a:'Cape Town, Johannesburg, Durban'}
 ];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chips=$('#chips'),site=$('#site'),url=$('#url');
@@ -760,17 +836,17 @@ const P={
      ['Care Plus','R1,250–R1,850','per month','Everything in Basic, plus up to 90 minutes of content updates, form checks and a monthly summary.',1],
      ['Care Priority','R2,500–R3,500','per month','Up to 3 hours of agreed updates, priority support, a monthly review and coordination of routine website tasks.']]},
  'Get found locally':{n:'Google controls profile verification. We never promise first-page rankings.',
-  c:[['Google Business Profile','R1,500–R2,500','once-off','Profile review, categories, service information, description, contact details and setup guidance.'],
+  c:[['Google Business Profile','From R800','once-off','Profile review, categories, service information, description, contact details and setup guidance.'],
      ['Local Visibility','R1,800–R3,500','per month','Profile updates, local search tasks, service-area guidance, review response guidance and a monthly summary.',1],
      ['SEO Growth','R4,500–R8,500','per month','Technical and on-page priorities, keyword and competitor research, agreed content work and reporting.'],
      ['SEO audit','R2,000–R4,500','once-off','A review of technical health, page content and search visibility, with prioritised recommendations.']]},
  'Advertising':{n:'Your ad budget is paid by you directly to Google or Meta and isn\'t part of our fee. We get written approval for budgets and changes.',
-  c:[['Google Ads setup','R2,500–R4,500','once-off','Account and campaign structure, keywords, ads and conversion tracking where feasible.'],
+  c:[['Google Ads setup','From R1,000','once-off','Account and campaign structure, keywords, ads and conversion tracking where feasible.'],
      ['Google Ads management','R3,500–R7,500','per month','Management of agreed campaigns, optimisation and reporting.',1],
      ['Meta Ads management','R3,000–R6,500','per month','Facebook and Instagram campaigns, managed and reported.'],
      ['Multi-channel','Custom quote','','Scoped by channels, number of campaigns, creative volume and reporting needs.']]},
  'Automation':{n:'Messaging integrations are set up only where they comply with platform rules and POPIA.',
-  c:[['Enquiry alerts','R2,500–R5,000','once-off','A website enquiry sends an email or approved message straight to you.'],
+  c:[['Enquiry alerts','From R1,500','once-off','A website enquiry sends an email or approved message straight to you.'],
      ['CRM starter','R4,500–R9,500','once-off','Enquiries organised in a simple pipeline, so follow-ups are less likely to be missed.',1],
      ['Booking and follow-up','R5,000–R12,000','once-off','A customer requests a booking and gets an agreed confirmation or follow-up.'],
      ['Custom automation','Scoped quote','','Multiple systems, AI assistants or internal workflows.']]},
