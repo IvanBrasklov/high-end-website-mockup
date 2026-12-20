@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://iverflowglobal.co.za/sitemap.xml
