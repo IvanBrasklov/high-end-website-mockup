@@ -38,7 +38,49 @@ nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;bord
 nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
 header .btn{min-height:44px;padding:0 18px;font-size:15px}
 #menu{display:none;margin-inline-start:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;cursor:pointer}
-@media(max-width:1180px){nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--deep);padding:12px max(5vw,16px) 24px;border-bottom:1px solid rgba(255,255,255,.08)}nav.open{display:flex}nav a{font-size:18px;padding:12px}#menu{display:grid;place-items:center}header .btn{display:none}}
+@media(max-width:1180px){
+/* header blur would trap a fixed child, so move the blur to a pseudo-element that we can switch off while the menu is open */
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,14,23,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);transition:opacity .3s}
+html.menu-open header::before{opacity:0}
+/* full-screen menu: circle reveal from the burger, links stagger in */
+nav{display:flex;position:fixed;inset:0;height:100vh;height:100dvh;z-index:40;flex-direction:column;justify-content:center;gap:6px;margin:0;
+ padding:96px max(8vw,24px) max(40px,env(safe-area-inset-bottom,0px));
+ background:radial-gradient(520px 380px at 12% 8%,rgba(49,106,249,.38),transparent 62%),radial-gradient(460px 360px at 96% 96%,rgba(255,37,164,.30),transparent 62%),var(--deep);
+ overflow:hidden;overscroll-behavior:contain;
+ clip-path:circle(0 at calc(100% - max(5vw,16px) - 22px) 36px);visibility:hidden;pointer-events:none;
+ transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s linear .7s}
+nav.open{clip-path:circle(150% at calc(100% - max(5vw,16px) - 22px) 36px);visibility:visible;pointer-events:auto;transition:clip-path .75s cubic-bezier(.77,0,.18,1),visibility 0s}
+nav a{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(34px,9vw,56px);line-height:1.1;letter-spacing:-.02em;padding:10px 0;border-radius:0;color:#f5eff8;
+ display:flex;align-items:baseline;gap:14px;
+ opacity:0;transform:translateY(34px);transition:opacity .2s ease,transform .2s ease,color .2s}
+nav{counter-reset:n}nav a{counter-increment:n}nav a::before{content:counter(n,decimal-leading-zero);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--pink);font-stretch:100%;transform:translateY(-.9em)}
+nav a:hover,nav a:active{background:none;color:var(--pink)}
+nav a[aria-current=page]{background:none;color:var(--pink)}
+nav.open a{opacity:1;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),color .2s}
+nav.open a:nth-child(1){transition-delay:.28s,.28s,0s}
+nav.open a:nth-child(2){transition-delay:.35s,.35s,0s}
+nav.open a:nth-child(3){transition-delay:.42s,.42s,0s}
+nav.open a:nth-child(4){transition-delay:.49s,.49s,0s}
+nav.open a:nth-child(5){transition-delay:.56s,.56s,0s}
+nav::after{content:"Design. Develop. Grow.";position:absolute;left:max(8vw,24px);bottom:max(32px,env(safe-area-inset-bottom,0px));font-size:14px;color:#8fa0b3;opacity:0;transition:opacity .2s}
+nav.open::after{opacity:1;transition:opacity .6s ease .7s}
+/* burger sits above the curtain and morphs into an X */
+#menu{display:grid;place-items:center;position:relative;z-index:60;transition:border-color .3s}
+#menu svg{display:none}
+#menu .bar{grid-area:1/1;display:block;width:20px;height:2.4px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.77,0,.18,1),opacity .2s}
+#menu .bar:nth-child(1){transform:translateY(-6px)}
+#menu .bar:nth-child(3){transform:translateY(6px)}
+#menu[aria-expanded=true]{border-color:rgba(255,255,255,.35)}
+#menu[aria-expanded=true] .bar:nth-child(1){transform:rotate(45deg)}
+#menu[aria-expanded=true] .bar:nth-child(2){opacity:0;transform:scaleX(0)}
+#menu[aria-expanded=true] .bar:nth-child(3){transform:rotate(-45deg)}
+header .btn{display:none}
+.logo{position:relative;z-index:60}
+/* lock the page behind the open menu */
+html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
+}
+@media(max-width:1180px) and (prefers-reduced-motion:reduce){nav,nav.open,nav a,nav.open a,nav::after,#menu .bar{transition-duration:.01s!important;transition-delay:0s!important}}
 
 /* hero */
 .hero{background:radial-gradient(800px 480px at 8% 0%,rgba(49,106,249,.28) 0%,transparent 60%),linear-gradient(100deg,#000E17 0%,#0a1236 45%,#1b1650 70%,#1f2f6a 100%);color:#f5eff8;padding-top:clamp(40px,6vw,88px);padding-bottom:0;color-scheme:dark;position:relative;isolation:isolate;overflow:hidden}

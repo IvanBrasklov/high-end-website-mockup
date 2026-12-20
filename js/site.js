@@ -37,8 +37,17 @@ document.querySelectorAll('.band').forEach((sec,si)=>{
 /* menu */
 const menu=$('#menu'),nav=$('#nav');
 if(menu&&nav){
-menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+const root=document.documentElement;
+const setMenu=o=>{
+ nav.classList.toggle('open',o);root.classList.toggle('menu-open',o);
+ menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu');
+ if(o){nav.querySelector('a')?.focus({preventScroll:true})}
+};
+menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+/* if the window grows to desktop width while open, reset */
+matchMedia('(min-width:1181px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 }
 
 /* website preview */
