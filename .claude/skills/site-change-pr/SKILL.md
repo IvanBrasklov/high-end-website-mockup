@@ -45,9 +45,14 @@ Don't commit screenshots, scratch files or anything the user didn't ask for.
 .claude/skills/site-change-pr/scripts/preview_links.sh <page.html> [more pages...]
 ```
 
-This prints a `raw.githack.com` link per page, pinned to the pushed commit, so the page renders as a real website straight from GitHub with its CSS, JS and images. The repo must be public for this to work (it is today). Because the link is pinned to a commit, run the script again after every new push and use the new links. Previews can't send the contact form; that only works on the live site.
+This prints two links per page, both pinned to the pushed commit:
 
-The sandbox can't reach githack, so the link isn't checked from here. If the user says it doesn't load, give them `https://htmlpreview.github.io/?https://github.com/IvanBrasklov/high-end-website-mockup/blob/<commit>/<page.html>` instead.
+- **Cloudflare (main link):** `https://iverflow-preview.iverny26.workers.dev/<commit>/<page.html>`. This is the `iverflow-preview` Worker on the user's Cloudflare account. It reads the files for that commit from GitHub and serves them as a real website, with CSS, JS and images. With no commit in the path it shows `main`. Nothing needs deploying per PR, because the Worker fetches any pushed commit. Don't change or delete the user's other Workers.
+- **Backup:** the same page on `raw.githack.com`.
+
+Both only work because the repo is public. Because the links are pinned to a commit, run the script again after every new push and use the new links. Previews can't send the contact form; that only works on the live site.
+
+The sandbox may not be able to open these hosts, so the links aren't always checked from here. If neither loads for the user, give them `https://htmlpreview.github.io/?https://github.com/IvanBrasklov/high-end-website-mockup/blob/<commit>/<page.html>` instead.
 
 ## 6. Open the pull request
 
@@ -63,7 +68,7 @@ The PR body should contain:
 
 ```markdown
 ## Preview
-- [<Page name>](<githack link>)
+- [<Page name>](<Cloudflare link>) ([backup](<githack link>))
 
 ## What changed
 - <plain-language bullets: what a visitor will see and do differently>
@@ -77,7 +82,7 @@ Then the attribution lines from the session. If you push more commits to an open
 
 Always end with both links, preview first, since that's what they'll tap:
 
-- **Preview:** the githack link(s) for the changed page(s)
+- **Preview:** the Cloudflare link(s) for the changed page(s), with the githack backup
 - **Pull request:** a markdown link with the full URL, for example `[IvanBrasklov/high-end-website-mockup#3](https://github.com/IvanBrasklov/high-end-website-mockup/pull/3)`
 
 Add a short line saying nothing is live until the PR is merged and the files are uploaded to the host.
