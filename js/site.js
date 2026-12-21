@@ -34,6 +34,42 @@ document.querySelectorAll('.band').forEach((sec,si)=>{
 });
 }
 
+/* 3D floating shapes on the work cards */
+{
+const cards=document.querySelectorAll('.wg a');
+if(cards.length){
+const f=(c,st,x='')=>`<i class="${c}" style="${st}"${x}></i>`;
+const sq=(w,h,l,t,tr,c='')=>f(c,`width:${w}px;height:${h}px;left:${l}px;top:${t}px;transform:${tr}`);
+const S={
+ cube:()=>['rotateY(0)','rotateY(90deg)','rotateY(180deg)','rotateY(270deg)','rotateX(90deg)','rotateX(-90deg)'].map(r=>sq(84,84,0,0,r+' translateZ(42px)')).join(''),
+ globe:()=>[0,36,72,108,144].map(a=>sq(84,84,0,0,`rotateY(${a}deg)`,'ln')).join('')+sq(84,84,0,0,'rotateX(90deg)','ln')+[0,60,120].map(a=>sq(30,30,27,27,`rotateY(${a}deg)`,'core')).join(''),
+ pyramid:()=>sq(84,84,0,0,'translateY(39px) rotateX(90deg)')+[0,90,180,270].map(a=>f('tri',`width:84px;height:88.6px;left:0;top:-7.6px;transform-origin:50% 100%;transform:rotateY(${a}deg) translateZ(42px) rotateX(28.3deg)`)).join(''),
+ hex:()=>[0,60,120,180,240,300].map(a=>sq(42,70,21,7,`rotateY(${a}deg) translateZ(36.4px)`)).join('')+sq(84,72.7,0,5.6,'translateY(-35px) rotateX(90deg)','hx')+sq(84,72.7,0,5.6,'translateY(35px) rotateX(90deg)','hx'),
+ orbit:()=>[0,60,120].map(a=>sq(38,38,23,23,`rotateY(${a}deg)`,'core')).join('')+[0,60,120].map(a=>sq(84,84,0,0,`rotateY(${a}deg) rotateX(76deg)`,'ln')).join(''),
+ diamond:()=>[0,90,180,270].map(a=>f('tri',`width:84px;height:59.4px;left:0;top:-17.4px;transform-origin:50% 100%;transform:rotateY(${a}deg) translateZ(42px) rotateX(45deg)`)).join('')+[0,90,180,270].map(a=>f('tri',`width:84px;height:59.4px;left:0;top:42px;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);transform:rotateY(${a}deg) translateZ(42px) rotateX(-45deg)`)).join(''),
+ layers:()=>[-30,0,30].map((y,k)=>sq(64-k*0,64,10,10,`translateY(${y}px) rotateX(90deg) rotateZ(${k*15}deg)`)).join('')
+};
+const order=['cube','globe','pyramid','hex','orbit','diamond','layers','orbit'];
+cards.forEach((a,k)=>{
+ const kind=order[k%order.length];
+ a.insertAdjacentHTML('afterbegin',`<span class="s3w" aria-hidden="true" style="--bd:${(5.5+(k%3)*.9).toFixed(1)}s;--bdl:${(-k*.7).toFixed(1)}s;--sd:${12+(k%4)*3}s"><span class="s3f"><span class="s3">${S[kind]()}</span></span></span>`);
+});
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ cards.forEach(a=>{
+  a.addEventListener('pointermove',e=>{
+   const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   a.classList.add('tilt');
+   a.style.setProperty('--ry',((x-.5)*18).toFixed(2)+'deg');
+   a.style.setProperty('--rx',(-(y-.5)*16).toFixed(2)+'deg');
+   a.style.setProperty('--mx',(x*100).toFixed(1)+'%');
+   a.style.setProperty('--my',(y*100).toFixed(1)+'%');
+  });
+  a.addEventListener('pointerleave',()=>{a.classList.remove('tilt');a.style.setProperty('--rx','0deg');a.style.setProperty('--ry','0deg')});
+ });
+}
+}
+}
+
 /* menu */
 const menu=$('#menu'),nav=$('#nav');
 if(menu&&nav){
