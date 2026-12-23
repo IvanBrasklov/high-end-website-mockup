@@ -1,0 +1,15 @@
+# Files Cloudflare must not publish with the site (same format as .gitignore).
+# Keep .git in this list: without it the repo's history would be public on the site.
+.git
+.DS_Store
+.npmrc
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+.wrangler
+node_modules
+/_worker.js
+/_routes.json
+/functions
+/wrangler.jsonc
