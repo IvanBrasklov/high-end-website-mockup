@@ -18,6 +18,8 @@ Other files
 - src/                       The building blocks the pages are made from.
 - build.py                   Rebuilds every page and sitemap.xml from src/.
 - img/                       Images, logo and brand files.
+- wrangler.jsonc             Cloudflare settings: main goes live, other branches get a test link.
+- .assetsignore              Files Cloudflare must not publish. Keep .git in it.
 
 Editing: change a file in src/ (for example src/sections/pricing.html), then run
   python3 build.py
