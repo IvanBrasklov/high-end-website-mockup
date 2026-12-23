@@ -199,6 +199,18 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .sc .fr{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sc .fr b{color:var(--pinkd)}
 
+/* hosting */
+.host .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.host h2{font-size:clamp(24px,2.9vw,40px);line-height:1.12}.host h2 span{display:block}
+.host .lead{margin-top:22px}
+.hp{margin:28px 0;padding-left:18px;border-left:3px solid var(--pink)}
+.hp b{display:block;font-size:clamp(26px,2.8vw,34px);font-weight:800;font-stretch:115%;line-height:1.15}
+.hp span{color:var(--mute);font-size:15px}
+.host .fine{margin-top:20px;color:var(--mute);font-size:14px;max-width:52ch}
+.host .adv{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px;margin:0}
+@media(max-width:900px){.host .wrap{grid-template-columns:minmax(0,1fr)}.host h2{font-size:clamp(24px,7vw,40px)}}
+@media(max-width:560px){.host .adv{grid-template-columns:minmax(0,1fr);gap:22px}.host .btn{width:100%}}
+
 /* trio */
 .trio{background:#000E17;color:#f5eff8;color-scheme:dark}
 .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}

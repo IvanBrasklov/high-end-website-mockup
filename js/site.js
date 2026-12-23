@@ -77,14 +77,15 @@ show(0);
 /* pricing */
 if($('#tabs')){
 const P={
- 'Websites':{n:'Prices are once-off. Domain, hosting, premium plugins, paid stock, extra copywriting, photography, translations and complex integrations are quoted separately.',
+ 'Websites':{n:'Prices are once-off. Hosting is a separate monthly plan. Domain, premium plugins, paid stock, extra copywriting, photography, translations and complex integrations are quoted separately.',
   c:[['Simple Start','From R2,000','once-off','From a single landing page up to 5 core pages. Mobile-friendly, services, about and contact pages, WhatsApp and call links, enquiry form, basic search setup and analytics.'],
      ['Business Presence','R10,000–R18,000','once-off','Typically 6–10 pages with tailored design, service pages, a work gallery or testimonials, easy editing where suitable, search foundations and enquiry tracking.',1],
      ['Business Plus','R22,000+','once-off','Larger sites with multiple service areas, advanced forms, booking, integrations, online shop or custom features. Scoped proposal.']]},
- 'Website care':{n:'What\'s covered depends on your platform (Webflow, WordPress or custom). Third-party hosting and licence costs are itemised.',
-  c:[['Care Basic','R650–R950','per month','Routine checks, platform updates where applicable, uptime checks, backups where supported and up to 30 minutes of small content updates.'],
+ 'Hosting & care':{n:'Hosting is included in care plans for websites we build or move to our hosting. WordPress, Webflow and online shop fees are itemised separately. Domains are registered in your name and billed yearly.',
+  c:[['Managed Hosting','From R200','per month, by website size','Hosting, security certificate, uptime checks, a safe copy of your website and support for hosting problems. Content updates are quoted separately.'],
+     ['Care Basic','R650–R950','per month','Hosting included. Routine checks, platform updates where applicable, uptime checks, backups where supported and up to 30 minutes of small content updates.'],
      ['Care Plus','R1,250–R1,850','per month','Everything in Basic, plus up to 90 minutes of content updates, form checks and a monthly summary.',1],
-     ['Care Priority','R2,500–R3,500','per month','Up to 3 hours of agreed updates, priority support, a monthly review and coordination of routine website tasks.']]},
+     ['Care Priority','R2,500–R3,500','per month','Hosting included. Up to 3 hours of agreed updates, priority support, a monthly review and coordination of routine website tasks.']]},
  'Get found locally':{n:'Google controls profile verification. We never promise first-page rankings.',
   c:[['Google Business Profile','From R800','once-off','Profile review, categories, service information, description, contact details and setup guidance.'],
      ['Local Visibility','R1,800–R3,500','per month','Profile updates, local search tasks, service-area guidance, review response guidance and a monthly summary.',1],
@@ -102,7 +103,7 @@ const P={
      ['Custom automation','Scoped quote','','Multiple systems, AI assistants or internal workflows.']]},
  'Bundles':{n:'Bundles have a stated minimum term. Setup fees and ownership terms are confirmed in writing.',
   c:[['Be Seen','From R1,850','per month','You already have a good website and need your Google profile and online details kept current.'],
-     ['Look Professional','From R950','per month + setup','A simple website on a monthly subscription with care included.',1],
+     ['Look Professional','From R950','per month + setup','A simple website on a monthly subscription with hosting and care included.',1],
      ['Get More Enquiries','From R5,500','per month','Local search, landing-page improvements and agreed lead tracking.'],
      ['Grow with Ads','From R7,500','per month + ad spend','Managed paid campaigns with conversion tracking.']]}
 };
