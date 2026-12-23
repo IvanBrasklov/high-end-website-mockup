@@ -1,0 +1,11 @@
+// Cloudflare settings for the site. Cloudflare reads this on every push:
+// main is published to the live site, any other branch gets its own test link.
+{
+  // No "name" on purpose: two Cloudflare projects build from this repo, and Cloudflare
+  // fills in the right one for each. A name here would clash with the other project.
+  "compatibility_date": "2026-12-16",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  // Needed for test links on branches and pull requests. Empty is fine.
+  "previews": {}
+}
