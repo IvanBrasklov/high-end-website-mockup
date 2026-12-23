@@ -118,6 +118,53 @@ tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;c
 tab(keys[0]);
 }
 
+/* dropdowns: a styled list in front of each form select. The select stays in the page and holds the value. */
+document.querySelectorAll('form select').forEach(sel=>{
+ const id=sel.id,lab=document.querySelector(`label[for="${id}"]`),opts=[...sel.options];
+ const dd=document.createElement('div');dd.className='dd';
+ dd.innerHTML=`<button type="button" class="dd-btn" id="${id}-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><ul class="dd-list" id="${id}-list" role="listbox" hidden>${opts.map((o,i)=>`<li role="option" id="${id}-o${i}"><span></span><svg aria-hidden="true"><use href="#i-check"/></svg></li>`).join('')}</ul>`;
+ const btn=dd.firstChild,list=dd.lastChild,items=[...list.children];
+ items.forEach((li,i)=>{li.firstChild.textContent=opts[i].text});
+ if(lab){lab.id=id+'-lab';lab.htmlFor=btn.id;btn.setAttribute('aria-labelledby',lab.id);list.setAttribute('aria-labelledby',lab.id);
+  lab.addEventListener('click',e=>{e.preventDefault();btn.focus()})}
+ sel.hidden=true;sel.after(dd);
+ let at=0,typed='',timer;
+ const isOpen=()=>!list.hidden;
+ const sync=()=>{btn.firstChild.textContent=opts[sel.selectedIndex]?.text||'';items.forEach((li,i)=>li.setAttribute('aria-selected',i===sel.selectedIndex))};
+ const move=(i,scroll=true)=>{at=Math.max(0,Math.min(items.length-1,i));items.forEach((li,k)=>li.classList.toggle('on',k===at));btn.setAttribute('aria-activedescendant',items[at].id);if(scroll)items[at].scrollIntoView({block:'nearest',behavior:'instant'})};
+ const open=()=>{if(isOpen())return;
+  list.hidden=false;list.style.maxHeight='';
+  const r=btn.getBoundingClientRect(),below=innerHeight-r.bottom-20,above=r.top-92,full=list.offsetHeight,up=full>below&&above>below,room=up?above:below,row=items[0].offsetHeight;  // 92 = sticky header + gap
+  list.classList.toggle('up',up);
+  if(full>room)list.style.maxHeight=(Math.max(2,Math.floor(room/row-.7))+.6)*row+'px';  // cut mid-row so it's clear the list scrolls
+  btn.setAttribute('aria-expanded','true');btn.focus({preventScroll:true});move(sel.selectedIndex)};
+ const close=()=>{list.hidden=true;btn.setAttribute('aria-expanded','false');btn.removeAttribute('aria-activedescendant')};
+ const pick=i=>{if(i!==sel.selectedIndex){sel.selectedIndex=i;['input','change'].forEach(t=>sel.dispatchEvent(new Event(t,{bubbles:true})))}sync();close()};
+ const find=ch=>{clearTimeout(timer);timer=setTimeout(()=>{typed=''},600);typed+=ch.toLowerCase();
+  const same=[...typed].every(c=>c===typed[0]),q=same?typed[0]:typed,from=same?at+1:at;
+  for(let k=0;k<items.length;k++){const i=(from+k)%items.length;if(opts[i].text.toLowerCase().startsWith(q)){move(i);return}}};
+ btn.addEventListener('click',()=>isOpen()?close():open());
+ btn.addEventListener('keydown',e=>{const k=e.key;
+  if(e.ctrlKey||e.metaKey)return;
+  const char=k.length===1&&(k!==' '||typed);
+  if(!isOpen()){
+   if(['ArrowDown','ArrowUp','Enter',' '].includes(k)&&!char){e.preventDefault();open()}
+   else if(k==='Home'||k==='End'){e.preventDefault();open();move(k==='Home'?0:items.length-1)}
+   else if(char){e.preventDefault();open();find(k)}
+   return}
+  if(k==='Tab'){pick(at);return}
+  if(char){e.preventDefault();find(k);return}
+  const act={ArrowDown:()=>move(at+1),ArrowUp:()=>e.altKey?pick(at):move(at-1),Home:()=>move(0),End:()=>move(items.length-1),Enter:()=>pick(at),' ':()=>pick(at),Escape:close}[k];
+  if(act){e.preventDefault();act()}});
+ btn.addEventListener('blur',close);
+ list.addEventListener('mousedown',e=>e.preventDefault());  // keep focus on the button
+ list.addEventListener('pointermove',e=>{const i=items.indexOf(e.target.closest('li'));if(i>=0&&i!==at)move(i,false)});
+ list.addEventListener('click',e=>{const i=items.indexOf(e.target.closest('li'));if(i>=0)pick(i)});
+ document.addEventListener('pointerdown',e=>{if(isOpen()&&!dd.contains(e.target))close()});
+ sel.addEventListener('change',sync);addEventListener('pageshow',sync);  // pageshow: the browser may restore a value on back
+ sync();
+});
+
 /* form */
 if($('#form')){
 // Automatic WhatsApp alerts via CallMeBot: paste your CallMeBot API key between the quotes.
