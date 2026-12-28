@@ -13,3 +13,9 @@ node_modules
 /_routes.json
 /functions
 /wrangler.jsonc
+
+# Working files: useful in the repo, but Google shouldn't find them on the site.
+/src
+/build.py
+/README.md
+/pg-*.png

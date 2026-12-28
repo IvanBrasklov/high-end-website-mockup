@@ -5,7 +5,8 @@
   // fills in the right one for each. A name here would clash with the other project.
   "compatibility_date": "2026-12-16",
   "observability": { "enabled": true },
-  "assets": { "directory": "." },
+  // "404-page" shows 404.html for addresses that do not exist. Without it visitors get a blank page.
+  "assets": { "directory": ".", "not_found_handling": "404-page" },
   // Needed for test links on branches and pull requests. Empty is fine.
   "previews": {}
 }

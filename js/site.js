@@ -1,6 +1,12 @@
 {
 const $=s=>document.querySelector(s);
 
+/* opened from a folder instead of a web server: point "/services" at services.html */
+if(location.protocol==='file:')document.querySelectorAll('a[href^="/"]').forEach(a=>{
+ const [path,hash]=a.getAttribute('href').split('#');
+ a.setAttribute('href',(path==='/'?'index':path.slice(1))+'.html'+(hash?'#'+hash:''));
+});
+
 
 /* floating shapes */
 {
@@ -74,49 +80,14 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(
 show(0);
 }
 
-/* pricing */
+/* pricing: the packages are in the page itself (built from src/pricing.json); this only switches tabs */
 if($('#tabs')){
-const P={
- 'Websites':{n:'Prices are once-off. Hosting is a separate monthly plan. Domain, premium plugins, paid stock, extra copywriting, photography, translations and complex integrations are quoted separately.',
-  c:[['Simple Start','From R2,000','once-off','From a single landing page up to 5 core pages. Mobile-friendly, services, about and contact pages, WhatsApp and call links, enquiry form, basic search setup and analytics.'],
-     ['Business Presence','R10,000–R18,000','once-off','Typically 6–10 pages with tailored design, service pages, a work gallery or testimonials, easy editing where suitable, search foundations and enquiry tracking.',1],
-     ['Business Plus','R22,000+','once-off','Larger sites with multiple service areas, advanced forms, booking, integrations, online shop or custom features. Scoped proposal.']]},
- 'Hosting & care':{n:'Hosting is included in care plans for websites we build or move to our hosting. WordPress, Webflow and online shop fees are itemised separately. Domains are registered in your name and billed yearly.',
-  c:[['Managed Hosting','From R200','per month, by website size','Hosting, security certificate, uptime checks, a safe copy of your website and support for hosting problems. Content updates are quoted separately.'],
-     ['Care Basic','R650–R950','per month','Hosting included. Routine checks, platform updates where applicable, uptime checks, backups where supported and up to 30 minutes of small content updates.'],
-     ['Care Plus','R1,250–R1,850','per month','Everything in Basic, plus up to 90 minutes of content updates, form checks and a monthly summary.',1],
-     ['Care Priority','R2,500–R3,500','per month','Hosting included. Up to 3 hours of agreed updates, priority support, a monthly review and coordination of routine website tasks.']]},
- 'Get found locally':{n:'Google controls profile verification. We never promise first-page rankings.',
-  c:[['Google Business Profile','From R800','once-off','Profile review, categories, service information, description, contact details and setup guidance.'],
-     ['Local Visibility','R1,800–R3,500','per month','Profile updates, local search tasks, service-area guidance, review response guidance and a monthly summary.',1],
-     ['SEO Growth','R4,500–R8,500','per month','Technical and on-page priorities, keyword and competitor research, agreed content work and reporting.'],
-     ['SEO audit','R2,000–R4,500','once-off','A review of technical health, page content and search visibility, with prioritised recommendations.']]},
- 'Advertising':{n:'Your ad budget is paid by you directly to Google or Meta and isn\'t part of our fee. We get written approval for budgets and changes.',
-  c:[['Google Ads setup','From R1,000','once-off','Account and campaign structure, keywords, ads and conversion tracking where feasible.'],
-     ['Google Ads management','R3,500–R7,500','per month','Management of agreed campaigns, optimisation and reporting.',1],
-     ['Meta Ads management','R3,000–R6,500','per month','Facebook and Instagram campaigns, managed and reported.'],
-     ['Multi-channel','Custom quote','','Scoped by channels, number of campaigns, creative volume and reporting needs.']]},
- 'Automation':{n:'Messaging integrations are set up only where they comply with platform rules and POPIA.',
-  c:[['Enquiry alerts','From R1,500','once-off','A website enquiry sends an email or approved message straight to you.'],
-     ['CRM starter','R4,500–R9,500','once-off','Enquiries organised in a simple pipeline, so follow-ups are less likely to be missed.',1],
-     ['Booking and follow-up','R5,000–R12,000','once-off','A customer requests a booking and gets an agreed confirmation or follow-up.'],
-     ['Custom automation','Scoped quote','','Multiple systems, AI assistants or internal workflows.']]},
- 'Bundles':{n:'Bundles have a stated minimum term. Setup fees and ownership terms are confirmed in writing.',
-  c:[['Be Seen','From R1,850','per month','You already have a good website and need your Google profile and online details kept current.'],
-     ['Look Professional','From R950','per month + setup','A simple website on a monthly subscription with hosting and care included.',1],
-     ['Get More Enquiries','From R5,500','per month','Local search, landing-page improvements and agreed lead tracking.'],
-     ['Grow with Ads','From R7,500','per month + ad spend','Managed paid campaigns with conversion tracking.']]}
-};
-const tabs=$('#tabs'),pg=$('#pg'),pn=$('#pnote span'),keys=Object.keys(P);
-tabs.innerHTML=keys.map((k,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===0}" data-k="${k}">${k}</button>`).join('');
-const tab=k=>{const d=P[k];
- pg.innerHTML=d.c.map(([n,a,per,desc,hl])=>`<div class="pc${hl?' hl':''}"><div class="pn">${n}${hl?'<em>Popular choice</em>':''}</div><div class="amt">${a}</div>${per?`<div class="per">${per}</div>`:''}<p class="d">${desc}</p></div>`).join('');
- pn.textContent=d.n;
- tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-};
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.k)});
-tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...tabs.children],i=bs.indexOf(document.activeElement),n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();tab(n.dataset.k)});
-tab(keys[0]);
+const tabs=[...document.querySelectorAll('#tabs button')];
+const tab=b=>tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+tabs.forEach((b,i)=>{
+ b.addEventListener('click',()=>tab(b));
+ b.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();tab(n)});
+});
 }
 
 /* dropdowns: a styled list in front of each form select. The select stays in the page and holds the value. */
@@ -197,7 +168,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
  await wa;
  if(sent){
   try{sessionStorage.setItem('ivf-thanks',JSON.stringify({name:g('f-name').split(' ')[0],wa:$('#s-wa').href}))}catch(err){}
-  location.href='thank-you.html';
+  location.href='/thank-you';
   return;
  }
  go.disabled=false;go.innerHTML=goTxt;

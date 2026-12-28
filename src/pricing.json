@@ -1,0 +1,182 @@
+[
+  {
+    "tab": "Websites",
+    "note": "Prices are once-off. Hosting is a separate monthly plan. Domain, premium plugins, paid stock, extra copywriting, photography, translations and complex integrations are quoted separately.",
+    "packages": [
+      {
+        "name": "Simple Start",
+        "price": "From R2,000",
+        "per": "once-off",
+        "text": "From a single landing page up to 5 core pages. Mobile-friendly, services, about and contact pages, WhatsApp and call links, enquiry form, basic search setup and analytics."
+      },
+      {
+        "name": "Business Presence",
+        "price": "R10,000–R18,000",
+        "per": "once-off",
+        "text": "Typically 6–10 pages with tailored design, service pages, a work gallery or testimonials, easy editing where suitable, search foundations and enquiry tracking.",
+        "popular": true
+      },
+      {
+        "name": "Business Plus",
+        "price": "R22,000+",
+        "per": "once-off",
+        "text": "Larger sites with multiple service areas, advanced forms, booking, integrations, online shop or custom features. Scoped proposal."
+      }
+    ]
+  },
+  {
+    "tab": "Hosting & care",
+    "note": "Hosting is included in care plans for websites we build or move to our hosting. WordPress, Webflow and online shop fees are itemised separately. Domains are registered in your name and billed yearly.",
+    "packages": [
+      {
+        "name": "Managed Hosting",
+        "price": "From R200",
+        "per": "per month, by website size",
+        "text": "Hosting, security certificate, uptime checks, a safe copy of your website and support for hosting problems. Content updates are quoted separately."
+      },
+      {
+        "name": "Care Basic",
+        "price": "R650–R950",
+        "per": "per month",
+        "text": "Hosting included. Routine checks, platform updates where applicable, uptime checks, backups where supported and up to 30 minutes of small content updates."
+      },
+      {
+        "name": "Care Plus",
+        "price": "R1,250–R1,850",
+        "per": "per month",
+        "text": "Everything in Basic, plus up to 90 minutes of content updates, form checks and a monthly summary.",
+        "popular": true
+      },
+      {
+        "name": "Care Priority",
+        "price": "R2,500–R3,500",
+        "per": "per month",
+        "text": "Hosting included. Up to 3 hours of agreed updates, priority support, a monthly review and coordination of routine website tasks."
+      }
+    ]
+  },
+  {
+    "tab": "Get found locally",
+    "note": "Google controls profile verification. We never promise first-page rankings.",
+    "packages": [
+      {
+        "name": "Google Business Profile",
+        "price": "From R800",
+        "per": "once-off",
+        "text": "Profile review, categories, service information, description, contact details and setup guidance."
+      },
+      {
+        "name": "Local Visibility",
+        "price": "R1,800–R3,500",
+        "per": "per month",
+        "text": "Profile updates, local search tasks, service-area guidance, review response guidance and a monthly summary.",
+        "popular": true
+      },
+      {
+        "name": "SEO Growth",
+        "price": "R4,500–R8,500",
+        "per": "per month",
+        "text": "Technical and on-page priorities, keyword and competitor research, agreed content work and reporting."
+      },
+      {
+        "name": "SEO audit",
+        "price": "R2,000–R4,500",
+        "per": "once-off",
+        "text": "A review of technical health, page content and search visibility, with prioritised recommendations."
+      }
+    ]
+  },
+  {
+    "tab": "Advertising",
+    "note": "Your ad budget is paid by you directly to Google or Meta and isn't part of our fee. We get written approval for budgets and changes.",
+    "packages": [
+      {
+        "name": "Google Ads setup",
+        "price": "From R1,000",
+        "per": "once-off",
+        "text": "Account and campaign structure, keywords, ads and conversion tracking where feasible."
+      },
+      {
+        "name": "Google Ads management",
+        "price": "R3,500–R7,500",
+        "per": "per month",
+        "text": "Management of agreed campaigns, optimisation and reporting.",
+        "popular": true
+      },
+      {
+        "name": "Meta Ads management",
+        "price": "R3,000–R6,500",
+        "per": "per month",
+        "text": "Facebook and Instagram campaigns, managed and reported."
+      },
+      {
+        "name": "Multi-channel",
+        "price": "Custom quote",
+        "per": "",
+        "text": "Scoped by channels, number of campaigns, creative volume and reporting needs."
+      }
+    ]
+  },
+  {
+    "tab": "Automation",
+    "note": "Messaging integrations are set up only where they comply with platform rules and POPIA.",
+    "packages": [
+      {
+        "name": "Enquiry alerts",
+        "price": "From R1,500",
+        "per": "once-off",
+        "text": "A website enquiry sends an email or approved message straight to you."
+      },
+      {
+        "name": "CRM starter",
+        "price": "R4,500–R9,500",
+        "per": "once-off",
+        "text": "Enquiries organised in a simple pipeline, so follow-ups are less likely to be missed.",
+        "popular": true
+      },
+      {
+        "name": "Booking and follow-up",
+        "price": "R5,000–R12,000",
+        "per": "once-off",
+        "text": "A customer requests a booking and gets an agreed confirmation or follow-up."
+      },
+      {
+        "name": "Custom automation",
+        "price": "Scoped quote",
+        "per": "",
+        "text": "Multiple systems, AI assistants or internal workflows."
+      }
+    ]
+  },
+  {
+    "tab": "Bundles",
+    "note": "Bundles have a stated minimum term. Setup fees and ownership terms are confirmed in writing.",
+    "packages": [
+      {
+        "name": "Be Seen",
+        "price": "From R1,850",
+        "per": "per month",
+        "text": "You already have a good website and need your Google profile and online details kept current."
+      },
+      {
+        "name": "Look Professional",
+        "price": "From R950",
+        "per": "per month + setup",
+        "text": "A simple website on a monthly subscription with hosting and care included.",
+        "popular": true
+      },
+      {
+        "name": "Get More Enquiries",
+        "price": "From R5,500",
+        "per": "per month",
+        "text": "Local search, landing-page improvements and agreed lead tracking."
+      },
+      {
+        "name": "Grow with Ads",
+        "price": "From R7,500",
+        "per": "per month + ad spend",
+        "text": "Managed paid campaigns with conversion tracking."
+      }
+    ]
+  }
+]

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the site's HTML pages from the partials in src/.
 
-Edit src/header.html, src/footer.html, src/sprite.html or src/sections/*.html,
-then run:  python3 build.py
+Edit src/header.html, src/footer.html, src/sprite.html, src/pricing.json or
+src/sections/*.html, then run:  python3 build.py
 Styles live in css/site.css and scripts in js/site.js; those are used as they are.
 """
 import html
@@ -20,10 +20,14 @@ def part(name):
 def section(name):
     return part(f"sections/{name}.html")
 
+def path(file):
+    """The address Cloudflare serves a page at: services.html is /services, and /services.html redirects there."""
+    return "/" if file == "index.html" else "/" + file.removesuffix(".html")
+
 BUSINESS = {
-    "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Iverflow Global",
+    "@type": "ProfessionalService", "@id": f"{DOMAIN}/#business", "name": "Iverflow Global", "url": f"{DOMAIN}/",
     "slogan": "Design. Develop. Grow.",
-    "description": "Professional websites, Google visibility and digital marketing for startups, small businesses and established companies in South Africa.",
+    "description": "Web design, Google visibility and digital marketing for startups, small businesses and established companies in South Africa.",
     "telephone": "+27659676396", "email": "iverny26@gmail.com", "priceRange": "From R2,000",
     "image": f"{DOMAIN}/og-image.jpg", "logo": f"{DOMAIN}/img/brand/iverflow-logo-gradient.png",
     "areaServed": {"@type": "Country", "name": "South Africa"},
@@ -32,9 +36,20 @@ BUSINESS = {
                    "Google Ads", "Meta Ads", "Website hosting", "Website maintenance", "Marketing automation"],
 }
 
+# Tells Google which site name to show above the link in search results.
+WEBSITE = {
+    "@type": "WebSite", "@id": f"{DOMAIN}/#website", "url": f"{DOMAIN}/", "name": "Iverflow Global",
+    "alternateName": ["Iverflow", "iverflowglobal.co.za"], "inLanguage": "en-ZA", "publisher": {"@id": f"{DOMAIN}/#business"},
+}
+
+def breadcrumb_schema(p):
+    trail = [("Home", "/"), (p["hero"][3], path(p["file"]))]
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(trail, 1)]}
+
 def faq_schema():
     qa = re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", section("faq"))
-    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    return {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}}
         for q, a in qa]}
 
@@ -49,11 +64,36 @@ def phero(kick, title, lead, crumb):
 </section>
 '''
 
+def pricing():
+    """Every package as real HTML. Only the open tab is visible, but search engines can read them all."""
+    esc = lambda t: html.escape(t, quote=False)
+    tabs, panels = [], []
+    for i, g in enumerate(json.loads(part("pricing.json"))):
+        on = i == 0
+        tabs.append(f'<button type="button" role="tab" id="tab-{i}" aria-controls="panel-{i}" aria-selected="{str(on).lower()}" '
+                    f'tabindex="{0 if on else -1}">{esc(g["tab"])}</button>')
+        cards = "\n".join(
+            f'        <div class="pc{" hl" if k.get("popular") else ""}"><h3 class="pn">{esc(k["name"])}{"<em>Popular choice</em>" if k.get("popular") else ""}</h3>'
+            f'<div class="amt">{esc(k["price"])}</div>' + (f'<div class="per">{esc(k["per"])}</div>' if k["per"] else "") +
+            f'<p class="d">{esc(k["text"])}</p></div>' for k in g["packages"])
+        panels.append(f'''    <div id="panel-{i}" role="tabpanel" aria-labelledby="tab-{i}"{"" if on else " hidden"}>
+      <div class="pg">
+{cards}
+      </div>
+      <div class="pnote"><svg><use href="#i-info"/></svg><span>{esc(g["note"])}</span></div>
+    </div>''')
+    return ('    <div class="tabs" role="tablist" id="tabs" aria-label="Service categories">' + "".join(tabs) + "</div>\n"
+            + "\n".join(panels) + "\n")
+
 def head(p):
-    url = f"{DOMAIN}/{'' if p['file'] == 'index.html' else p['file']}"
-    robots = "noindex, follow" if p.get("noindex") else "index, follow"
-    ld = [BUSINESS] + ([faq_schema()] if "faq" in p["sections"] else [])
-    lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    url = DOMAIN + path(p["file"])
+    robots = "noindex, follow" if p.get("noindex") else "index, follow, max-image-preview:large"
+    # A page that is kept out of search has no preferred address to declare.
+    canonical = "" if p.get("noindex") else f'<link rel="canonical" href="{url}">\n'
+    graph = [BUSINESS] + ([WEBSITE] if p["file"] == "index.html" else []) + ([breadcrumb_schema(p)] if "hero" in p else [])
+    if p.get("faq_schema"):  # Google wants a repeated FAQ marked up on one page only
+        graph.append(faq_schema())
+    lds = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>'
     t, d = html.escape(p["title"]), html.escape(p["desc"])
     return f'''<!DOCTYPE html>
 <html lang="en-ZA">
@@ -66,8 +106,7 @@ def head(p):
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#000E17">
 <meta name="author" content="Iverflow Global">
-<link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+{canonical}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Iverflow Global">
 <meta property="og:locale" content="en_ZA">
 <meta property="og:url" content="{url}">
@@ -81,9 +120,10 @@ def head(p):
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{DOMAIN}/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="site.webmanifest">
 {lds}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,27 +139,27 @@ SEARCH = ("Iverflow Global, a South African web design and digital marketing stu
 
 PAGES = [
     {"file": "index.html", "nav": None,
-     "title": "Iverflow Global | Websites, SEO & Digital Marketing",
-     "desc": "Iverflow Global builds professional websites, improves Google visibility and runs practical digital marketing for startups, small businesses and established companies in South Africa. Websites from R2,000.",
+     "title": "Web Design & Digital Marketing South Africa | Iverflow",
+     "desc": "Professional websites from R2,000, Google visibility and digital marketing for startups, small businesses and established companies in South Africa.",
      "search": "Homepage of " + SEARCH + " Visitors browse services, a live website preview, client work and why to choose Iverflow.",
      "sections": ["hero", "marquee", "seen", "services", "trio", "flow", "websites", "work", "why", "cta"]},
     {"file": "services.html", "nav": "services.html",
-     "title": "Services | Websites, Hosting, Google & Ads | Iverflow Global",
-     "desc": "Professional websites, managed hosting and care, Google visibility, online advertising, enquiry automation and branding for every kind of business in South Africa.",
+     "title": "Web Design, SEO, Hosting & Google Ads | Iverflow Global",
+     "desc": "Web design, managed hosting, Google visibility, online advertising, enquiry automation and branding for every kind of business in South Africa.",
      "search": "Services page of " + SEARCH,
-     "hero": ("Services", "Everything your business needs to be found and chosen.",
+     "hero": ("Web design and digital marketing services", "Everything your business needs to be found and chosen.",
               "Websites, managed hosting, Google visibility, advertising and enquiry tools, explained in plain language and built to work together.", "Services"),
      "sections": ["services", "hosting", "trio", "flow", "who", "cta"], "strip": ["services"]},
     {"file": "pricing.html", "nav": "pricing.html",
-     "title": "Pricing | Websites from R2,000 | Iverflow Global",
-     "desc": "Clear starting prices for websites from R2,000, managed hosting from R200 a month, website care from R650 a month, Google visibility and advertising. Written quotes.",
+     "title": "Website Prices South Africa, from R2,000 | Iverflow Global",
+     "desc": "Website prices from R2,000, managed hosting from R200 a month and Google Business Profile setup from R800. Clear starting prices and written quotes.",
      "search": "Pricing page of " + SEARCH + " Visitors switch between pricing tabs and read FAQs.",
-     "hero": ("Packages and pricing", "Clear prices. No surprises.",
+     "hero": ("Website packages and pricing", "Clear prices. No surprises.",
               "Starting ranges so you can plan with confidence. We confirm a written, fixed quote once we understand the job.", "Pricing"),
-     "sections": ["pricing", "faq", "cta"], "strip": ["pricing"]},
+     "sections": ["pricing", "faq", "cta"], "strip": ["pricing"], "faq_schema": True},
     {"file": "about.html", "nav": "about.html",
-     "title": "About Iverflow Global | Our Work & Approach",
-     "desc": "Iverflow Global helps businesses make better use of the internet with plain-language advice, transparent pricing and dependable support.",
+     "title": "About Iverflow Global | Web Design Studio, South Africa",
+     "desc": "Iverflow Global helps South African businesses make better use of the internet with plain-language advice, transparent pricing and dependable support.",
      "search": "About page of " + SEARCH + " Shows the studio's approach and a jargon-free glossary.",
      "hero": ("About us", "Helping businesses make better use of the internet.",
               "We bring website development, online visibility and digital marketing together, so your business looks professional and is easy to find.", "About"),
@@ -133,7 +173,7 @@ PAGES = [
      "sections": ["work", "why", "cta"], "strip": ["work"]},
     {"file": "contact.html", "nav": "contact.html",
      "title": "Contact Iverflow Global | Free Website Check",
-     "desc": "Request a free business website check. Tell us about your business and we'll come back with honest observations and a practical next step. WhatsApp 065 967 6396.",
+     "desc": "Request a free website check. Tell us about your business and get honest observations and a practical next step. WhatsApp 065 967 6396.",
      "search": "Contact page of " + SEARCH + " Visitors fill in a form for a free website check, or message on WhatsApp or email.",
      "sections": ["contact", "faq"], "hot": True},
     {"file": "thank-you.html", "nav": None, "noindex": True,
@@ -162,6 +202,7 @@ def build(p):
     body = "".join(strip(section(s)) if s in p.get("strip", []) else section(s) for s in p["sections"])
     if p["file"] == "contact.html":
         body = body.replace("<h2>Tell us a little about your business.</h2>", "<h1>Tell us a little about your business.</h1>", 1)
+    body = body.replace("    <!-- packages: src/pricing.json -->\n", pricing())
     if "hero" in p:
         body = phero(*p["hero"]) + body
     out = head(p) + "\n" + part("sprite.html") + "\n" + header + '\n<main id="top">\n' + body + "</main>\n\n" + part("footer.html")
@@ -169,17 +210,27 @@ def build(p):
     if p.get("hot"):
         out += part("hot.html")
     out += "</body>\n</html>\n"
+    # Link straight to the final address, so visitors and Google skip the .html redirect.
+    out = re.sub(r'href="([a-z0-9-]+\.html)(#[^"]*)?"', lambda m: f'href="{path(m[1])}{m[2] or ""}"', out)
+    if p["file"] == "404.html":  # shown at any address, such as /shop/old-page, so its files need full paths
+        out = re.sub(r'(href|src)="(?![a-z]+:|[/#])', r'\1="/', out)
     (ROOT / p["file"]).write_text(out)
 
 def sitemap():
     urls = [p for p in PAGES if not p.get("noindex")]
-    rows = "\n".join(f"  <url><loc>{DOMAIN}/{'' if p['file'] == 'index.html' else p['file']}</loc></url>" for p in urls)
+    rows = "\n".join(f"  <url><loc>{DOMAIN}{path(p['file'])}</loc></url>" for p in urls)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n')
+
+def redirects():
+    """Permanent redirects for the old .html addresses (Cloudflare's own ones are temporary)."""
+    rows = "\n".join(f"/{p['file']} {path(p['file'])} 301" for p in PAGES if p["file"] != "404.html")
+    (ROOT / "_redirects").write_text("# Written by build.py\n" + rows + "\n")
 
 if __name__ == "__main__":
     for p in PAGES:
         build(p)
     sitemap()
+    redirects()
     print("Built", ", ".join(p["file"] for p in PAGES))

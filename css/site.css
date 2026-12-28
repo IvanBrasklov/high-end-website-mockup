@@ -87,6 +87,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(42px,6.4vw,84px);line-height:.98;font-stretch:118%;letter-spacing:-.025em}
 .hero .lead{margin-top:26px}
+@media(max-width:560px){.hero .kick{font-size:14px;margin-bottom:14px}.hero .kick::before{width:16px}}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero .wrap>div:first-child{padding-bottom:clamp(48px,6vw,96px)}
 .hero .note{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 22px;color:#bcaec3;font-size:15px}
@@ -145,7 +146,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:no-preference){
  .hero h1 .ln{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
  .hero h1 .ln:nth-child(2){animation-delay:.12s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
- .hero .lead,.hero .acts,.hero .note{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+ .hero .kick,.hero .lead,.hero .acts,.hero .note{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
  .hero .lead{animation-delay:.36s}.hero .acts{animation-delay:.46s}.hero .note{animation-delay:.56s}
  @keyframes rise{from{opacity:0;transform:translateY(28px)}}
  .hv{animation:drift 24s ease-in-out infinite alternate;transform-origin:70% 50%}
@@ -279,7 +280,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .pc.hl{background:var(--deep);color:#f5eff8;border-color:var(--deep)}
-.pc .pn{font-weight:600;color:var(--mute);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pc .pn{font:inherit;letter-spacing:inherit;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .pc.hl .pn{color:#c9bccf}
 .pc .pn em{font-style:normal;font-size:13px;background:var(--pink);color:#000E17;border-radius:999px;padding:3px 10px}
 .pc .amt{font-size:clamp(26px,2.8vw,34px);font-weight:800;font-stretch:115%;line-height:1.1}

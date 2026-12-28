@@ -16,20 +16,26 @@ Pages
 Other files
 - css/site.css, js/site.js   Shared styles and scripts used by every page.
 - src/                       The building blocks the pages are made from.
-- build.py                   Rebuilds every page and sitemap.xml from src/.
+- src/pricing.json           Every package and price on the pricing page.
+- build.py                   Rebuilds every page, sitemap.xml and _redirects from src/.
 - img/                       Images, logo and brand files.
 - wrangler.jsonc             Cloudflare settings: main goes live, other branches get a test link.
 - .assetsignore              Files Cloudflare must not publish. Keep .git in it.
+- _redirects                 Sends old .html addresses to the clean ones (written by build.py).
+- _headers                   Keeps the *.workers.dev copies of the site out of Google.
 
 Editing: change a file in src/ (for example src/sections/pricing.html), then run
   python3 build.py
 to regenerate all pages. The generated .html files are what you upload.
 
+Addresses: Cloudflare serves services.html at /services, so links, canonical tags and the
+sitemap all use the short form. In src/ keep writing links as services.html; build.py converts them.
+
 Brand colours: blue #316AF9, pink #FF25A4, orange #FF954F, near-black #000E17.
 
 To view: open index.html in any browser (the form only sends from the live site).
-To go live: upload everything except src/ and build.py to any web host
-(Netlify, Vercel, cPanel hosting, GitHub Pages), keeping the same folder layout.
+To go live: push to main and Cloudflare publishes it. On any other host, first check that
+it serves services.html at /services (cPanel hosting needs a rewrite rule for this).
 Fonts load from Google Fonts, so the page needs an internet connection to look right.
 
 Contact form: submissions are emailed automatically to iverny26@gmail.com through
@@ -52,8 +58,9 @@ and swap in a higher-resolution copy (same filename) for sharper display.
 SEO and sharing
 - Page title, meta description, Open Graph and Twitter tags, and structured data
   (ProfessionalService and FAQPage) are in the <head> of every page.
-- favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png and
-  site.webmanifest give the site its browser tab and home-screen icons.
+- favicon.ico, favicon.svg and favicon-96.png are the browser tab and Google search icon.
+  apple-touch-icon.png is the webclip (iPhone home screen). icon-192.png, icon-512.png and
+  icon-maskable-512.png are for Android. Open each one after replacing it, to check it shows the logo.
 - og-image.jpg (1200x630) is the preview picture shown when the link is shared.
 
 The site address (https://iverflowglobal.co.za) is set in build.py (DOMAIN) and used in
