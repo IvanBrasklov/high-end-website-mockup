@@ -346,7 +346,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .wg a:hover{border-color:var(--pink);transform:translateY(-4px)}
 .wg a>svg{width:22px;height:22px;color:var(--pink);align-self:flex-end;position:relative}
 .wg b{display:block;font-size:clamp(22px,2.2vw,28px);font-weight:800;font-stretch:115%;line-height:1.05;position:relative}
-.wg span{display:block;margin-top:8px;color:#b9adc0;font-size:15px;position:relative}
+.wg span{display:block;overflow-wrap:anywhere;margin-top:8px;color:#b9adc0;font-size:15px;position:relative}
 .wg .lt{background:var(--pink);color:#000E17;border:0}
 .wg .lt::before{display:none}
 .wg .lt b{font-size:clamp(26px,2.8vw,34px)}
