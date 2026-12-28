@@ -5,6 +5,8 @@ A website for Iverflow Global, a web design and digital marketing studio for sta
 Pages
 - index.html        Home
 - services.html     Services, how we work, who we help
+- hosting.html      Website hosting: what is included, prices, moving a website, FAQ
+- web-design.html, seo.html, online-advertising.html   One page for each main service
 - pricing.html      Packages and pricing, FAQ
 - about.html        About us, why Iverflow
 - work.html         Our work (client sites open in a new tab)
@@ -16,7 +18,8 @@ Pages
 Other files
 - css/site.css, js/site.js   Shared styles and scripts used by every page.
 - src/                       The building blocks the pages are made from.
-- src/pricing.json           Every package and price on the pricing page.
+- src/pricing.json           Every package and price on the pricing and service pages. The headings, text and FAQs
+                             in src/sections/ and the titles in build.py also mention starting prices: update those too.
 - build.py                   Rebuilds every page, sitemap.xml and _redirects from src/.
 - img/                       Images, logo and brand files.
 - wrangler.jsonc             Cloudflare settings: main goes live, other branches get a test link.
@@ -52,12 +55,12 @@ submission will then also arrive on WhatsApp at 065 967 6396. The key is visible
 in the page's code, so anyone who finds it could only send messages to your own
 WhatsApp; you can get a new key from CallMeBot at any time.
 
-Hero image: check you hold a licence for the full-size version before launch,
-and swap in a higher-resolution copy (same filename) for sharper display.
+Hero image: the site shows img/devices.webp, a smaller-to-download copy of img/devices.jpg.
+Check you hold a licence for the full-size version. If you replace the picture, export it as WebP too.
 
 SEO and sharing
 - Page title, meta description, Open Graph and Twitter tags, and structured data
-  (ProfessionalService and FAQPage) are in the <head> of every page.
+  (ProfessionalService, Service and FAQPage) are in the <head> of every page.
 - favicon.ico, favicon.svg and favicon-96.png are the browser tab and Google search icon.
   apple-touch-icon.png is the webclip (iPhone home screen). icon-192.png, icon-512.png and
   icon-maskable-512.png are for Android. Open each one after replacing it, to check it shows the logo.

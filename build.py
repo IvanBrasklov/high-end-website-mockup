@@ -27,7 +27,7 @@ def path(file):
 BUSINESS = {
     "@type": "ProfessionalService", "@id": f"{DOMAIN}/#business", "name": "Iverflow Global", "url": f"{DOMAIN}/",
     "slogan": "Design. Develop. Grow.",
-    "description": "Web design, Google visibility and digital marketing for startups, small businesses and established companies in South Africa.",
+    "description": "Web design, website hosting, Google visibility and digital marketing for startups, small businesses and established companies in South Africa.",
     "telephone": "+27659676396", "email": "iverny26@gmail.com", "priceRange": "From R2,000",
     "image": f"{DOMAIN}/og-image.jpg", "logo": f"{DOMAIN}/img/brand/iverflow-logo-gradient.png",
     "areaServed": {"@type": "Country", "name": "South Africa"},
@@ -45,7 +45,8 @@ WEBSITE = {
 def trail(p):
     """The page's breadcrumb steps, Home first, as (label, file)."""
     if "hero" in p:
-        return [("Home", "index.html"), (p["hero"][3], p["file"])]
+        parent = [("Services", "services.html")] if "service" in p else []
+        return [("Home", "index.html")] + parent + [(p["hero"][3], p["file"])]
     return [("Home", "index.html")] + p["crumbs"] if "crumbs" in p else []
 
 def breadcrumbs(p):
@@ -58,23 +59,53 @@ def breadcrumb_schema(p):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": n, "item": DOMAIN + path(f)} for i, (n, f) in enumerate(trail(p), 1)]}
 
-def faq_schema():
-    qa = re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", section("faq"))
+def service_schema(p):
+    s = p["service"]
+    return {"@type": "Service", "@id": f"{DOMAIN}{path(p['file'])}#service", "name": s["name"], "serviceType": s["name"],
+            "description": p["desc"], "url": DOMAIN + path(p["file"]), "provider": {"@id": f"{DOMAIN}/#business"},
+            "areaServed": {"@type": "Country", "name": "South Africa"},
+            "offers": {"@type": "AggregateOffer", "priceCurrency": "ZAR", "lowPrice": s["from"]}}
+
+def faq_schema(name):
+    qa = re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", section(name))
     return {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}}
         for q, a in qa]}
 
 def phero(p):
     kick, title, lead, _ = p["hero"]
+    acts = ""
+    if "service" in p:
+        s = p["service"]
+        acts = (f'\n    <div class="acts"><a class="btn p" href="contact.html#{s["need"]}">{s["ask"]} <svg><use href="#i-arrow"/></svg></a>'
+                '<a class="btn o" href="#prices">See prices</a></div>')
     return f'''<section class="phero band">
   <div class="wrap">
     {breadcrumbs(p)}
     <div class="kick">{kick}</div>
     <h1>{title}</h1>
-    <p class="lead">{lead}</p>
+    <p class="lead">{lead}</p>{acts}
   </div>
 </section>
 '''
+
+def packages(g, more=True):
+    """The price cards and small print for one category in src/pricing.json."""
+    esc = lambda t: html.escape(t, quote=False)
+    cards = "\n".join(
+        f'        <div class="pc{" hl" if k.get("popular") else ""}"><h3 class="pn">{esc(k["name"])}{"<em>Popular choice</em>" if k.get("popular") else ""}</h3>'
+        f'<div class="amt">{esc(k["price"])}</div>' + (f'<div class="per">{esc(k["per"])}</div>' if k["per"] else "") +
+        f'<p class="d">{esc(k["text"])}</p></div>' for k in g["packages"])
+    link = f' <a href="{g["page"][0]}">{esc(g["page"][1])}</a>' if more and "page" in g else ""
+    return f'''      <div class="pg">
+{cards}
+      </div>
+      <div class="pnote"><svg><use href="#i-info"/></svg><span>{esc(g["note"])}{link}</span></div>
+'''
+
+def prices(tab):
+    """One category's packages, for that service's own page."""
+    return packages(next(g for g in json.loads(part("pricing.json")) if g["tab"] == tab), more=False)
 
 def pricing():
     """Every package as real HTML. Only the open tab is visible, but search engines can read them all."""
@@ -84,16 +115,8 @@ def pricing():
         on = i == 0
         tabs.append(f'<button type="button" role="tab" id="tab-{i}" aria-controls="panel-{i}" aria-selected="{str(on).lower()}" '
                     f'tabindex="{0 if on else -1}">{esc(g["tab"])}</button>')
-        cards = "\n".join(
-            f'        <div class="pc{" hl" if k.get("popular") else ""}"><h3 class="pn">{esc(k["name"])}{"<em>Popular choice</em>" if k.get("popular") else ""}</h3>'
-            f'<div class="amt">{esc(k["price"])}</div>' + (f'<div class="per">{esc(k["per"])}</div>' if k["per"] else "") +
-            f'<p class="d">{esc(k["text"])}</p></div>' for k in g["packages"])
         panels.append(f'''    <div id="panel-{i}" role="tabpanel" aria-labelledby="tab-{i}"{"" if on else " hidden"}>
-      <div class="pg">
-{cards}
-      </div>
-      <div class="pnote"><svg><use href="#i-info"/></svg><span>{esc(g["note"])}</span></div>
-    </div>''')
+{packages(g)}    </div>''')
     return ('    <div class="tabs" role="tablist" id="tabs" aria-label="Service categories">' + "".join(tabs) + "</div>\n"
             + "\n".join(panels) + "\n")
 
@@ -103,8 +126,10 @@ def head(p):
     # A page that is kept out of search has no preferred address to declare.
     canonical = "" if p.get("noindex") else f'<link rel="canonical" href="{url}">\n'
     graph = [BUSINESS] + ([WEBSITE] if p["file"] == "index.html" else []) + ([breadcrumb_schema(p)] if trail(p) and not p.get("noindex") else [])
-    if p.get("faq_schema"):  # Google wants a repeated FAQ marked up on one page only
-        graph.append(faq_schema())
+    if "service" in p:
+        graph.append(service_schema(p))
+    if p.get("faq_schema"):  # the section holding the questions. Google wants a repeated FAQ marked up on one page only
+        graph.append(faq_schema(p["faq_schema"]))
     lds = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>'
     t, d = html.escape(p["title"]), html.escape(p["desc"])
     return f'''<!DOCTYPE html>
@@ -152,7 +177,7 @@ SEARCH = ("Iverflow Global, a South African web design and digital marketing stu
 PAGES = [
     {"file": "index.html", "nav": None,
      "title": "Web Design & Digital Marketing South Africa | Iverflow",
-     "desc": "Professional websites from R2,000, Google visibility and digital marketing for startups, small businesses and established companies in South Africa.",
+     "desc": "Professional websites from R2,000, managed hosting from R200 a month, Google visibility and digital marketing for businesses in South Africa.",
      "search": "Homepage of " + SEARCH + " Visitors browse services, a live website preview, client work and why to choose Iverflow.",
      "sections": ["hero", "marquee", "seen", "services", "trio", "flow", "websites", "work", "why", "cta"]},
     {"file": "services.html", "nav": "services.html",
@@ -161,14 +186,46 @@ PAGES = [
      "search": "Services page of " + SEARCH,
      "hero": ("Web design and digital marketing services", "Everything your business needs to be found and chosen.",
               "Websites, managed hosting, Google visibility, advertising and enquiry tools, explained in plain language and built to work together.", "Services"),
-     "sections": ["services", "hosting", "trio", "flow", "who", "cta"], "strip": ["services"]},
+     "sections": ["services", "related", "hosting", "trio", "flow", "who", "cta"], "strip": ["services"]},
+    {"file": "hosting.html", "nav": "hosting.html",
+     "title": "Website Hosting South Africa, from R200 a Month | Iverflow",
+     "desc": "Managed website hosting from R200 a month for South African businesses. Setup, SSL certificate, uptime checks, a safe copy of your site and real support.",
+     "search": "Website hosting page of " + SEARCH + " Visitors see what managed hosting includes, plans and prices, how to move a website, and hosting FAQs.",
+     "hero": ("Managed website hosting", "Website hosting for South African businesses.",
+              "We put your website online, keep it secure and check that it stays up. Plans start from R200 a month, with support on WhatsApp and email.", "Website hosting"),
+     "service": {"name": "Website hosting", "from": 200, "need": "n-care", "ask": "Ask about hosting"},
+     "sections": ["page-hosting", "related", "cta"], "faq_schema": "page-hosting"},
+    {"file": "web-design.html", "nav": "services.html",
+     "title": "Small Business Web Design South Africa | Iverflow Global",
+     "desc": "Modern, mobile-friendly websites for South African businesses, from R2,000 once-off. Clear scope, written quotes and hosting if you need it.",
+     "search": "Web design page of " + SEARCH + " Visitors see what a website includes, prices, client work and web design FAQs.",
+     "hero": ("Web design", "Web design for South African businesses.",
+              "A clear, modern website that explains what you do, shows your work and makes it easy for customers to contact you.", "Web design"),
+     "service": {"name": "Web design", "from": 2000, "need": "n-web", "ask": "Ask about a website"},
+     "sections": ["page-web-design", "work", "faq-web-design", "related", "cta"], "faq_schema": "faq-web-design"},
+    {"file": "seo.html", "nav": "services.html",
+     "title": "SEO & Google Business Profile South Africa | Iverflow",
+     "desc": "Help nearby customers find you on Google. Google Business Profile setup from R800, monthly local SEO and SEO audits for South African businesses.",
+     "search": "SEO page of " + SEARCH + " Visitors see Google Business Profile and SEO packages, prices and FAQs.",
+     "hero": ("SEO and Google Business Profile", "Get your business found on Google.",
+              "Help nearby customers discover you when they search for the services you provide, with honest advice and plain reporting.", "SEO"),
+     "service": {"name": "Search engine optimisation (SEO)", "from": 800, "need": "n-goog", "ask": "Ask about SEO"},
+     "sections": ["page-seo", "related", "cta"], "faq_schema": "page-seo"},
+    {"file": "online-advertising.html", "nav": "services.html",
+     "title": "Google Ads & Facebook Ads Management | Iverflow Global",
+     "desc": "Google Ads setup from R1,000, plus monthly Google, Facebook and Instagram ad management for South African businesses. Clear budgets and reporting.",
+     "search": "Online advertising page of " + SEARCH + " Visitors see Google Ads and Meta Ads packages, prices and FAQs.",
+     "hero": ("Google, Facebook and Instagram ads", "Online advertising that you can follow.",
+              "We set up and manage your campaigns, keep the budget clear and show you what happened, in plain language.", "Online advertising"),
+     "service": {"name": "Online advertising", "from": 1000, "need": "n-ads", "ask": "Ask about advertising"},
+     "sections": ["page-advertising", "related", "cta"], "faq_schema": "page-advertising"},
     {"file": "pricing.html", "nav": "pricing.html",
      "title": "Website Prices South Africa, from R2,000 | Iverflow Global",
      "desc": "Website prices from R2,000, managed hosting from R200 a month and Google Business Profile setup from R800. Clear starting prices and written quotes.",
      "search": "Pricing page of " + SEARCH + " Visitors switch between pricing tabs and read FAQs.",
      "hero": ("Website packages and pricing", "Clear prices. No surprises.",
               "Starting ranges so you can plan with confidence. We confirm a written, fixed quote once we understand the job.", "Pricing"),
-     "sections": ["pricing", "faq", "cta"], "strip": ["pricing"], "faq_schema": True},
+     "sections": ["pricing", "faq", "cta"], "strip": ["pricing"], "faq_schema": "faq"},
     {"file": "about.html", "nav": "about.html",
      "title": "About Iverflow Global | Web Design Studio, South Africa",
      "desc": "Iverflow Global helps South African businesses make better use of the internet with plain-language advice, transparent pricing and dependable support.",
@@ -217,6 +274,11 @@ def build(p):
     if p["file"] == "contact.html":
         body = body.replace("<h2>Tell us a little about your business.</h2>", "<h1>Tell us a little about your business.</h1>", 1)
     body = body.replace("    <!-- packages: src/pricing.json -->\n", pricing())
+    body = re.sub(r" *<!-- prices: (.+?) -->\n", lambda m: prices(m[1]), body)
+    if "service" in p:  # the closing button opens the form with this service ticked
+        body = body.replace('<a class="btn p" href="contact.html">', f'<a class="btn p" href="contact.html#{p["service"]["need"]}">')
+    # A page doesn't need a card that links to itself.
+    body = re.sub(rf' *<a href="{re.escape(p["file"])}"><b>.*?</a>\n', "", body)
     if "hero" in p:
         body = phero(p) + body
     if "crumbs" in p:

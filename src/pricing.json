@@ -1,6 +1,7 @@
 [
   {
     "tab": "Websites",
+    "page": ["web-design.html", "More about web design"],
     "note": "Prices are once-off. Hosting is a separate monthly plan. Domain, premium plugins, paid stock, extra copywriting, photography, translations and complex integrations are quoted separately.",
     "packages": [
       {
@@ -26,6 +27,7 @@
   },
   {
     "tab": "Hosting & care",
+    "page": ["hosting.html", "More about website hosting"],
     "note": "Hosting is included in care plans for websites we build or move to our hosting. WordPress, Webflow and online shop fees are itemised separately. Domains are registered in your name and billed yearly.",
     "packages": [
       {
@@ -57,6 +59,7 @@
   },
   {
     "tab": "Get found locally",
+    "page": ["seo.html", "More about SEO"],
     "note": "Google controls profile verification. We never promise first-page rankings.",
     "packages": [
       {
@@ -88,6 +91,7 @@
   },
   {
     "tab": "Advertising",
+    "page": ["online-advertising.html", "More about online advertising"],
     "note": "Your ad budget is paid by you directly to Google or Meta and isn't part of our fee. We get written approval for budgets and changes.",
     "packages": [
       {
