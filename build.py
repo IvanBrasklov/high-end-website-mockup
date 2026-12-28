@@ -42,10 +42,21 @@ WEBSITE = {
     "alternateName": ["Iverflow", "iverflowglobal.co.za"], "inLanguage": "en-ZA", "publisher": {"@id": f"{DOMAIN}/#business"},
 }
 
+def trail(p):
+    """The page's breadcrumb steps, Home first, as (label, file)."""
+    if "hero" in p:
+        return [("Home", "index.html"), (p["hero"][3], p["file"])]
+    return [("Home", "index.html")] + p["crumbs"] if "crumbs" in p else []
+
+def breadcrumbs(p):
+    *links, (here, _) = trail(p)
+    steps = "".join(f'<li><a href="{f}">{n}</a></li>' for n, f in links)
+    # Not a <nav>: the site's nav styles belong to the main menu.
+    return f'<div class="crumb" role="navigation" aria-label="Breadcrumb"><ol>{steps}<li aria-current="page">{here}</li></ol></div>'
+
 def breadcrumb_schema(p):
-    trail = [("Home", "/"), (p["hero"][3], path(p["file"]))]
     return {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(trail, 1)]}
+        {"@type": "ListItem", "position": i, "name": n, "item": DOMAIN + path(f)} for i, (n, f) in enumerate(trail(p), 1)]}
 
 def faq_schema():
     qa = re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", section("faq"))
@@ -53,10 +64,11 @@ def faq_schema():
         {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}}
         for q, a in qa]}
 
-def phero(kick, title, lead, crumb):
+def phero(p):
+    kick, title, lead, _ = p["hero"]
     return f'''<section class="phero band">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></div>
+    {breadcrumbs(p)}
     <div class="kick">{kick}</div>
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
@@ -90,7 +102,7 @@ def head(p):
     robots = "noindex, follow" if p.get("noindex") else "index, follow, max-image-preview:large"
     # A page that is kept out of search has no preferred address to declare.
     canonical = "" if p.get("noindex") else f'<link rel="canonical" href="{url}">\n'
-    graph = [BUSINESS] + ([WEBSITE] if p["file"] == "index.html" else []) + ([breadcrumb_schema(p)] if "hero" in p else [])
+    graph = [BUSINESS] + ([WEBSITE] if p["file"] == "index.html" else []) + ([breadcrumb_schema(p)] if trail(p) and not p.get("noindex") else [])
     if p.get("faq_schema"):  # Google wants a repeated FAQ marked up on one page only
         graph.append(faq_schema())
     lds = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>'
@@ -175,11 +187,13 @@ PAGES = [
      "title": "Contact Iverflow Global | Free Website Check",
      "desc": "Request a free website check. Tell us about your business and get honest observations and a practical next step. WhatsApp 065 967 6396.",
      "search": "Contact page of " + SEARCH + " Visitors fill in a form for a free website check, or message on WhatsApp or email.",
+     "crumbs": [("Contact", "contact.html")],
      "sections": ["contact", "faq"], "hot": True},
     {"file": "thank-you.html", "nav": None, "noindex": True,
      "title": "Thank you | Iverflow Global",
      "desc": "Thanks for your request. Iverflow Global will be in touch soon with a practical next step for your business.",
      "search": "Thank-you page of " + SEARCH + " An animated tick, next steps and a WhatsApp button after sending the contact form.",
+     "crumbs": [("Contact", "contact.html"), ("Thank you", "thank-you.html")],
      "sections": ["thanks"]},
     {"file": "privacy.html", "nav": None,
      "title": "Privacy Notice (POPIA) | Iverflow Global",
@@ -204,7 +218,9 @@ def build(p):
         body = body.replace("<h2>Tell us a little about your business.</h2>", "<h1>Tell us a little about your business.</h1>", 1)
     body = body.replace("    <!-- packages: src/pricing.json -->\n", pricing())
     if "hero" in p:
-        body = phero(*p["hero"]) + body
+        body = phero(p) + body
+    if "crumbs" in p:
+        body = body.replace("<!-- breadcrumbs -->", breadcrumbs(p))
     out = head(p) + "\n" + part("sprite.html") + "\n" + header + '\n<main id="top">\n' + body + "</main>\n\n" + part("footer.html")
     out += '\n<script src="js/site.js"></script>\n'
     if p.get("hot"):
