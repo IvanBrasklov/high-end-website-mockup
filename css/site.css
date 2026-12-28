@@ -191,12 +191,18 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
-.sc{background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.sc{position:relative;background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
 .sc:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(200,7,122,.45)}
 .ic{width:54px;height:54px;border-radius:16px;background:var(--deep);color:var(--pink);display:grid;place-items:center;margin-bottom:8px}
 .ic svg{width:26px;height:26px}
 .sc:nth-child(3n+1) .ic,.adv>div:nth-child(3n+1) .ic{color:#5b8cff}.sc:nth-child(3n) .ic,.adv>div:nth-child(3n) .ic{color:var(--orange)}
 .sc p{color:var(--mute)}
+/* the heading's link stretches over the whole card */
+.sc h3 a{color:inherit;text-decoration:none}
+.sc h3 a::after{content:"";position:absolute;inset:0;border-radius:24px}
+.sc h3 a:focus-visible{outline:none}.sc h3 a:focus-visible::after{outline:3px solid var(--pink);outline-offset:3px}
+.sc .go{position:absolute;top:28px;right:28px;width:22px;height:22px;color:var(--pinkd);transition:transform .25s}
+.sc:hover .go{transform:translateX(4px)}
 .sc .fr{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sc .fr b{color:var(--pinkd)}
 

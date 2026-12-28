@@ -180,6 +180,13 @@ form.addEventListener('submit',async e=>{e.preventDefault();
  $('#s-wa').focus();
 });
 form.addEventListener('input',()=>{$('#send').hidden=true});
+/* from a service card, such as /contact#n-web: tick that service and show the form from the top */
+const need=location.hash&&document.getElementById(location.hash.slice(1));
+if(need&&need.name==='need'){
+ need.checked=true;
+ const show=()=>form.scrollIntoView({behavior:'instant',block:'start'});
+ if(document.readyState==='complete')show();else addEventListener('load',show);
+}
 }
 
 /* thank-you page */
