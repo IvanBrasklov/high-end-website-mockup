@@ -163,6 +163,8 @@ def head(p):
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="site.webmanifest">
 {lds}
+<!-- pages fade into each other; in the page itself because the browser needs it before site.css arrives -->
+<style>@media(prefers-reduced-motion:no-preference){{@view-transition{{navigation:auto}}}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
