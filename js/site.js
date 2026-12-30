@@ -40,20 +40,61 @@ document.querySelectorAll('.band').forEach((sec,si)=>{
 });
 }
 
-/* menu */
-const menu=$('#menu'),nav=$('#nav');
-if(menu&&nav){
+/* header: a bar appears behind the logo and Menu button once you scroll */
 const root=document.documentElement;
-const setMenu=o=>{
- nav.classList.toggle('open',o);root.classList.toggle('menu-open',o);
- menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu');
- if(o){nav.querySelector('a')?.focus({preventScroll:true})}
+const bar=()=>root.classList.toggle('scrolled',scrollY>24);
+addEventListener('scroll',bar,{passive:true});bar();
+
+/* full-screen menu */
+const menu=$('#menu'),sheet=$('#sheet');
+if(menu&&sheet){
+const nav=$('#nav'),inner=sheet.querySelector('.in'),rest=document.querySelectorAll('main,footer,.wa,header>.logo');
+let open=false;
+/* where the circle starts (the middle of the button) and how big it must get to reach the far corner */
+const measure=()=>{
+ const b=menu.getBoundingClientRect(),w=sheet.offsetWidth,h=sheet.offsetHeight,x=b.left+b.width/2-sheet.offsetLeft,y=b.top+b.height/2-sheet.offsetTop;
+ const set=(k,v)=>sheet.style.setProperty(k,Math.round(v)+'px');
+ set('--x',x);set('--y',y);set('--r',Math.hypot(Math.max(x,w-x),Math.max(y,h-y))+4);
+ /* offsets, not scrollHeight: they ignore the entrance animation */
+ sheet.classList.toggle('fits',[...inner.children].every(el=>el.offsetTop+el.offsetHeight<=inner.clientHeight));
 };
-menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
-/* if the window grows to desktop width while open, reset */
-matchMedia('(min-width:1181px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+const setMenu=o=>{
+ if(o===open)return;
+ open=o;if(o){measure();inner.scrollTop=0;root.classList.toggle('gutter',innerWidth>root.clientWidth)}  // gutter: keep the scrollbar's space so nothing shifts
+ root.classList.toggle('menu-open',o);
+ rest.forEach(el=>{el.inert=o});
+ menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu');
+ if(!o)nav.classList.remove('going'),nav.querySelector('.go')?.classList.remove('go');
+};
+measure();addEventListener('resize',measure);
+menu.addEventListener('click',()=>setMenu(!open));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){setMenu(false);menu.focus()}});
+/* coming back with the Back button: the browser may bring the page back with its menu still open */
+addEventListener('pageshow',e=>{if(e.persisted)setMenu(false)});
+
+/* a tap keeps the menu up while the next page loads, so the old page doesn't flash by */
+let swiped=false;
+sheet.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation()}},true);
+sheet.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.protocol==='mailto:')return;
+ if(a.target==='_blank'){setMenu(false);return}
+ if(a.pathname===location.pathname){e.preventDefault();setMenu(false);scrollTo({top:0});return}
+ if(nav.contains(a)){nav.classList.add('going');a.classList.add('go')}
+});
+
+/* the glow follows a finger or the mouse; on touch, a swipe up or down pulls the menu away */
+let from=null,dy=0;
+sheet.addEventListener('pointerdown',e=>{swiped=false;from=e.pointerType==='touch'&&e.isPrimary&&sheet.classList.contains('fits')?{x:e.clientX,y:e.clientY}:null});
+sheet.addEventListener('pointermove',e=>{
+ sheet.style.setProperty('--gx',e.clientX+'px');sheet.style.setProperty('--gy',e.clientY+'px');
+ if(!from)return;
+ dy=e.clientY-from.y;
+ if(!swiped&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(e.clientX-from.x)){swiped=true;sheet.setPointerCapture(e.pointerId);sheet.style.transition='none'}
+ if(swiped)sheet.style.transform=`translateY(${dy*.6}px) scale(${1-Math.min(Math.abs(dy),400)/2600})`;
+});
+const drop=e=>{if(from&&swiped){sheet.style.transition=sheet.style.transform='';if(e.type==='pointerup'&&Math.abs(dy)>80)setMenu(false)}from=null};
+sheet.addEventListener('pointerup',drop);sheet.addEventListener('pointercancel',drop);
 }
 
 /* website preview */
@@ -106,7 +147,7 @@ document.querySelectorAll('form select').forEach(sel=>{
  const move=(i,scroll=true)=>{at=Math.max(0,Math.min(items.length-1,i));items.forEach((li,k)=>li.classList.toggle('on',k===at));btn.setAttribute('aria-activedescendant',items[at].id);if(scroll)items[at].scrollIntoView({block:'nearest',behavior:'instant'})};
  const open=()=>{if(isOpen())return;
   list.hidden=false;list.style.maxHeight='';
-  const r=btn.getBoundingClientRect(),below=innerHeight-r.bottom-20,above=r.top-92,full=list.offsetHeight,up=full>below&&above>below,room=up?above:below,row=items[0].offsetHeight;  // 92 = sticky header + gap
+  const r=btn.getBoundingClientRect(),below=innerHeight-r.bottom-20,above=r.top-92,full=list.offsetHeight,up=full>below&&above>below,room=up?above:below,row=items[0].offsetHeight;  // 92 = header + gap
   list.classList.toggle('up',up);
   if(full>room)list.style.maxHeight=(Math.max(2,Math.floor(room/row-.7))+.6)*row+'px';  // cut mid-row so it's clear the list scrolls
   btn.setAttribute('aria-expanded','true');btn.focus({preventScroll:true});move(sel.selectedIndex)};

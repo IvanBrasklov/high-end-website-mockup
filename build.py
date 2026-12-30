@@ -268,7 +268,8 @@ PAGES = [
 def build(p):
     header = part("header.html")
     if p["nav"]:
-        header = header.replace(f'<a href="{p["nav"]}">', f'<a href="{p["nav"]}" aria-current="page">', 1)
+        here = "page" if p["nav"] == p["file"] else "true"  # "true": a page inside that section
+        header = header.replace(f'<a href="{p["nav"]}">', f'<a href="{p["nav"]}" aria-current="{here}">', 1)
     strip = lambda h: re.sub(r'<div class="head">.*?</p>\s*</div>\s*', "", h, count=1, flags=re.S)
     body = "".join(strip(section(s)) if s in p.get("strip", []) else section(s) for s in p["sections"])
     if p["file"] == "contact.html":
