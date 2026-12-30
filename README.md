@@ -31,6 +31,8 @@ Editing: change a file in src/ (for example src/sections/pricing.html), then run
   python3 build.py
 to regenerate all pages. The generated .html files are what you upload.
 
+About page picture: img/iverflow-office.webp is an illustration, not a photo of real premises. Keep its caption.
+
 Addresses: Cloudflare serves services.html at /services, so links, canonical tags and the
 sitemap all use the short form. In src/ keep writing links as services.html; build.py converts them.
 

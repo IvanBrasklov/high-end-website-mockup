@@ -232,7 +232,7 @@ PAGES = [
      "search": "About page of " + SEARCH + " Shows the studio's approach and a jargon-free glossary.",
      "hero": ("About us", "Helping businesses make better use of the internet.",
               "We bring website development, online visibility and digital marketing together, so your business looks professional and is easy to find.", "About"),
-     "sections": ["about", "why", "cta"]},
+     "sections": ["office", "about", "why", "cta"]},
     {"file": "work.html", "nav": "work.html",
      "title": "Our Work | Websites We've Built | Iverflow Global",
      "desc": "See businesses Iverflow Global has worked with, from schools and training centres to transport, advisory firms and growing brands.",

@@ -338,6 +338,13 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .reach .ri svg{width:22px;height:22px}
 .reach small{display:block;font-size:14px;opacity:.75}
 .reach b{font-size:clamp(18px,2vw,22px);font-stretch:112%;overflow-wrap:anywhere}
+/* office picture on the About page */
+.office{background:#000E17;padding-top:0;padding-bottom:clamp(40px,6vw,80px)}
+.office figure{margin:0}
+.office img{display:block;width:100%;height:auto;border-radius:26px}
+.office figcaption{margin-top:14px;font-size:14px;color:#9aa6b8}
+@media(max-width:600px){.office img{border-radius:16px}}
+
 /* work */
 .work{background:var(--deep2)}
 .wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
