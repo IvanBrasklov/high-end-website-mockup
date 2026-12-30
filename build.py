@@ -25,7 +25,7 @@ def path(file):
     return "/" if file == "index.html" else "/" + file.removesuffix(".html")
 
 BUSINESS = {
-    "@type": "ProfessionalService", "@id": f"{DOMAIN}/#business", "name": "Iverflow Global", "url": f"{DOMAIN}/",
+    "@type": "ProfessionalService", "@id": f"{DOMAIN}/#business", "name": "Iverflow Global", "alternateName": "Iverflow", "url": f"{DOMAIN}/",
     "slogan": "Design. Develop. Grow.",
     "description": "Web design, website hosting, Google visibility and digital marketing for startups, small businesses and established companies in South Africa.",
     "telephone": "+27659676396", "email": "iverny26@gmail.com", "priceRange": "From R2,000",
@@ -176,8 +176,8 @@ SEARCH = ("Iverflow Global, a South African web design and digital marketing stu
 
 PAGES = [
     {"file": "index.html", "nav": None,
-     "title": "Web Design & Digital Marketing South Africa | Iverflow",
-     "desc": "Professional websites from R2,000, managed hosting from R200 a month, Google visibility and digital marketing for businesses in South Africa.",
+     "title": "Iverflow Global | Web Design & Digital Marketing, South Africa",
+     "desc": "Iverflow Global builds professional websites from R2,000, with managed hosting, Google visibility and digital marketing for South African businesses.",
      "search": "Homepage of " + SEARCH + " Visitors browse services, a live website preview, client work and why to choose Iverflow.",
      "sections": ["hero", "marquee", "seen", "services", "trio", "flow", "websites", "work", "why", "cta"]},
     {"file": "services.html", "nav": "services.html",
