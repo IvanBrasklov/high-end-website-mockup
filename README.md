@@ -63,7 +63,9 @@ Check you hold a licence for the full-size version. If you replace the picture, 
 SEO and sharing
 - Page title, meta description, Open Graph and Twitter tags, and structured data
   (ProfessionalService, Service and FAQPage) are in the <head> of every page.
-- favicon.ico, favicon.svg and favicon-96.png are the browser tab and Google search icon.
+- favicon.ico and favicon-96.png are the browser tab and Google search icon. Keep these file names:
+  Google asks for a stable icon address. favicon.svg is the master artwork and is not linked,
+  because SVG is not on Google's list of search icon formats.
   apple-touch-icon.png is the webclip (iPhone home screen). icon-192.png, icon-512.png and
   icon-maskable-512.png are for Android. Open each one after replacing it, to check it shows the logo.
 - og-image.jpg (1200x630) is the preview picture shown when the link is shared.
