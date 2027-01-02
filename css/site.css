@@ -206,10 +206,8 @@ html.menu-open .sky::before{animation:sky 9s ease-in-out .9s infinite alternate 
 .ping{position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;opacity:0}
 .hero h1 .ln{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
- .hero h1 .ln{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
- .hero h1 .ln:nth-child(2){animation-delay:.12s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
- .hero .kick,.hero .lead,.hero .acts,.hero .note{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
- .hero .lead{animation-delay:.36s}.hero .acts{animation-delay:.46s}.hero .note{animation-delay:.56s}
+ .hero .kick,.hero .acts,.hero .note{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+ .hero .acts{animation-delay:.46s}.hero .note{animation-delay:.56s}
  @keyframes rise{from{opacity:0;transform:translateY(28px)}}
  .hv{animation:drift 24s ease-in-out infinite alternate;transform-origin:70% 50%}
  @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
@@ -571,3 +569,16 @@ footer .big svg{display:block;width:100%;height:auto}
 .legal a{color:var(--pinkd)}
 .legal .upd{font-size:14px}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
+
+/* split text: js/site.js splits headings into letters and intro text into words as they scroll into view, then puts the plain text back.
+   The selector here and SPLIT in js/site.js must match. st-safe shows the text anyway if the script never arrives */
+html.anim :is(main h1,main h2,main .lead):not(.st-on,.legal h2,.ty h1,.ty .lead){opacity:0;animation:st-safe 1ms 3s forwards}
+html.anim .st-wait:not(.st-on){animation:none}
+@keyframes st-safe{to{opacity:1}}
+st-l,st-w,st-c{display:inline-block;white-space:nowrap}
+:is(h1,h2) st-w{clip-path:inset(-.14em -.14em -.25em)}
+st-c{transform-origin:0 100%;animation:st-c .85s cubic-bezier(.2,.8,.2,1) calc(var(--st-d,0ms) + var(--i)*var(--st)) both}
+.lead st-w{animation:st-l .7s cubic-bezier(.2,.8,.2,1) calc(var(--st-d,0ms) + var(--i)*var(--st)) both}
+@keyframes st-c{from{transform:translateY(1.35em) rotate(12deg)}}
+@keyframes st-l{from{opacity:0;transform:translateY(.8em)}}
+@media print{html.anim :is(main h1,main h2,main .lead){opacity:1!important}}

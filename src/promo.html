@@ -75,6 +75,8 @@ html:has(.pm[open]){overflow:hidden}
 @media(max-height:720px){.px{width:min(900px,calc(100vw - 168px))}.px-p{min-height:420px}.px-in{padding:30px 36px 20px}.pm.px h2{margin-top:12px;font-size:42px}.px-in p,.px-in p.px-g{margin-top:12px;font-size:18px}.px .pm-go{margin-top:16px}.px .pm-blob{width:min(260px,28vw);left:-56px;bottom:-36px}}
 @media(prefers-reduced-motion:no-preference){
 .pm[open]{animation:pm-in .5s cubic-bezier(.2,.8,.2,1)}.pm[open]::backdrop{animation:pm-bg .3s}
+.pm h2{--st-d:220ms}
+.pm-blob p{animation:pm-rock 3.6s ease-in-out infinite alternate}@keyframes pm-rock{from{rotate:-9deg}to{rotate:-4deg;scale:1.03}}
 .pm[open] .pm-blob{animation:pm-pop .6s .2s cubic-bezier(.3,1.4,.5,1) backwards}
 @keyframes pm-in{from{opacity:0;transform:translateY(28px)}}@keyframes pm-bg{from{opacity:0}}@keyframes pm-pop{from{transform:scale(.6)}}
 }

@@ -37,9 +37,10 @@ html.jan .jh{display:block}
 }
 @media(max-width:640px) and (max-height:720px){.jh-p img{height:84vw}.jh-t{margin-top:41vw}.jh-t p{margin-top:10px;font-size:16px}.jh .btn{margin-top:16px;min-height:52px}}
 @media(prefers-reduced-motion:no-preference){
-.jh h1 span,.jh-t>*{animation:jh-up .9s .3s cubic-bezier(.2,.8,.2,1) both}.jh h1 span{animation-delay:0s}
-.jh h1 b{animation:jh-pop .9s .1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes jh-up{from{opacity:0;transform:translateY(28px)}}@keyframes jh-pop{from{opacity:0;transform:scale(.92)}}
+.jh-t>:not(h2){animation:jh-up .9s .5s cubic-bezier(.2,.8,.2,1) both}.jh h2{--st-d:450ms}
+/* FREE pops in one letter at a time. No mask here: it would cut off the glow */
+.jh h1 b st-w{clip-path:none}.jh h1 b st-c{--st:95ms;--k:calc(var(--i) - 15);animation:jh-pop .8s cubic-bezier(.3,1.5,.5,1) calc(260ms + var(--k)*var(--st)) both;transform-origin:50% 100%}
+@keyframes jh-up{from{opacity:0;transform:translateY(28px)}}@keyframes jh-pop{from{opacity:0;transform:translateY(.28em) scale(.55) rotate(-8deg)}}
 }
 </style>
 <section class="jh" data-nosnippet>

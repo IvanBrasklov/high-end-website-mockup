@@ -45,6 +45,53 @@ const root=document.documentElement;
 const bar=()=>root.classList.toggle('scrolled',scrollY>24);
 addEventListener('scroll',bar,{passive:true});bar();
 
+/* split text: headings rise letter by letter, intro text word by word, once each, as they come into view.
+   The plain text goes back in afterwards, so copying, searching, translating and resizing work as normal. */
+if(root.classList.contains('anim')){
+const SPLIT=':is(main h1,main h2,main .lead):not(.legal h2,.ty h1,.ty .lead)';
+const texts=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())if(w.currentNode.data.trim())a.push(w.currentNode);return a};
+const play=el=>{
+ if(el.classList.contains('st-on'))return;
+ const big=el.matches('h1,h2'),plain=[...el.childNodes],copy=el.cloneNode(true),range=document.createRange(),size=new Map();
+ const from=texts(el),to=texts(copy),make=t=>document.createElement(t);let n=0;  // <st-...> tags, so the page's own span styles don't touch them
+ from.forEach((node,k)=>{
+  const em=parseFloat(getComputedStyle(node.parentNode).fontSize),out=document.createDocumentFragment();let line,top;
+  const box=(a,b)=>{range.setStart(node,a);range.setEnd(node,b);return range.getClientRects()[0]};
+  /* a word may break after a hyphen, dash or slash, the same as plain text */
+  for(const m of node.data.matchAll(/\s+|[^\s\-–—/]+[\-–—/]*|[\-–—/]+/g)){
+   if(!m[0].trim()){(line||out).append(m[0]);continue}
+   /* each line stays together, so the text can't wrap differently while it moves */
+   const y=box(m.index,m.index+1).top;
+   if(!line||Math.abs(y-top)>em/2){
+    const gap=line?.lastChild;if(gap?.nodeType===3)out.append(gap);  // the space between two lines sits outside them
+    line=make('st-l');top=y;out.append(line);
+   }
+   const w=make('st-w');line.append(w);
+   if(!big){w.textContent=m[0];w.style.setProperty('--i',n++);continue}
+   let at=m.index;
+   for(const ch of m[0]){
+    /* each letter keeps the exact width it has in the plain text, so nothing shifts when that comes back */
+    const c=make('st-c');c.textContent=ch;c.style.width=box(at,at+=ch.length).width/em+'em';c.style.setProperty('--i',n++);w.append(c);
+   }
+  }
+  size.set(to[k],out);
+ });
+ size.forEach((out,node)=>node.replaceWith(out));
+ const step=big?Math.min(26,620/n):Math.min(18,480/n),wait=parseFloat(getComputedStyle(el).getPropertyValue('--st-d'))||0;
+ if(big)el.setAttribute('aria-label',el.innerText.replace(/\s+/g,' ').trim());  // read out as words, not letters
+ el.style.setProperty('--st',step+'ms');
+ el.replaceChildren(...copy.childNodes);
+ el.classList.add('st-on');
+ setTimeout(()=>{el.replaceChildren(...plain);if(big)el.removeAttribute('aria-label');el.style.removeProperty('--st')},wait+n*step+950);
+};
+window.ivSplit=play;  // js/promo.js uses it for the popups
+const all=document.querySelectorAll(SPLIT);
+all.forEach(el=>el.classList.add('st-wait'));
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);play(e.target)}}),{rootMargin:'0px 0px -8%'});
+/* letter widths need the real font, but don't wait long for it */
+Promise.race([document.fonts.load('800 1em Archivo').catch(()=>{}),new Promise(r=>setTimeout(r,700))]).then(()=>all.forEach(el=>seen.observe(el)));
+}
+
 /* full-screen menu */
 const menu=$('#menu'),sheet=$('#sheet');
 if(menu&&sheet){

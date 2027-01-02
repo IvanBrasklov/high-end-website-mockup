@@ -165,6 +165,8 @@ def head(p):
 {lds}
 <!-- pages fade into each other; in the page itself because the browser needs it before site.css arrives -->
 <style>@media(prefers-reduced-motion:no-preference){{@view-transition{{navigation:auto}}}}</style>
+<!-- "anim" lets css/site.css hold the headings back until js/site.js animates them. Left off for visitors who ask for less motion -->
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("anim")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">

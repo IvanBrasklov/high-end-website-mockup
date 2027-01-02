@@ -20,6 +20,26 @@ if(tpl){
  const taken=()=>get('sessionStorage',OFFER);  // already clicked an offer button: leave them in peace
  let box=null,style=null,timer;
  const drop=()=>{box?.remove();box=null};
+ /* the blob: three layers that keep changing shape while the two behind circle the pink one, always on opposite sides.
+    Visitors who ask for less motion keep the still version from src/promo.html */
+ const LAYERS=[{size:92,wave:6,orbit:9,from:1.9},{size:92,wave:6,orbit:9,from:4.1},{size:93,wave:3.5,orbit:1.5,from:.6}];  // orange, blue, pink
+ const wobble=svg=>{
+  if(!root.classList.contains('anim'))return;
+  const paths=[...svg.querySelectorAll('use')].map(u=>{const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('fill',u.getAttribute('fill'));u.replaceWith(p);return p});
+  const N=12,draw=ms=>{
+   if(!svg.isConnected)return;
+   const t=ms/1000;
+   paths.forEach((p,k)=>{
+    const {size,wave,orbit,from}=LAYERS[k],cx=100+orbit*Math.cos(from+t*.85),cy=100+orbit*Math.sin(from+t*.85);
+    const pt=Array.from({length:N},(_,i)=>{const a=i/N*Math.PI*2,r=size+wave*(.6*Math.sin(2*a+t*1.1+from)+.4*Math.sin(3*a-t*.8+from*2));return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+    const at=i=>pt[(i+N)%N],f=v=>v.toFixed(2);
+    /* a smooth closed curve through the points */
+    p.setAttribute('d','M'+pt[0].map(f)+pt.map((a,i)=>{const z=at(i-1),b=at(i+1),c=at(i+2);return'C'+[a[0]+(b[0]-z[0])/6,a[1]+(b[1]-z[1])/6,b[0]-(c[0]-a[0])/6,b[1]-(c[1]-a[1])/6,b[0],b[1]].map(f)}).join('')+'Z');
+   });
+   requestAnimationFrame(draw);
+  };
+  draw(performance.now());
+ };
  const show=(sel,...keys)=>{
   /* if the browser can't remember that it was shown, don't risk showing it on every page */
   if(box||!live()||taken()||!keys.map(seen).every(Boolean))return;
@@ -30,7 +50,9 @@ if(tpl){
   el.querySelectorAll('[data-close],[target=_blank]').forEach(b=>b.addEventListener('click',()=>el.close()));
   el.addEventListener('click',e=>{if(e.target===el)el.close()});  // a click on the dark background
   el.addEventListener('close',()=>{keys.forEach(seen);drop()});  // the 3 hours count from closing it
+  wobble(el.querySelector('.pm-blob svg'));
   el.showModal();
+  window.ivSplit?.(el.querySelector('h2'));
  };
 
  /* any offer button, in the hero or a popup */

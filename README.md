@@ -40,6 +40,10 @@ January 2027 promotion (homepage hero, popup, exit popup)
 - To tidy up afterwards, run python3 build.py and publish. Then delete src/promo.html, src/sections/january.html,
   js/promo.js and img/january*.webp.
 
+Moving text: headings and intro text animate as they scroll into view (the "split text" part of js/site.js and
+css/site.css). New h1, h2 and .lead text in <main> gets it automatically. Visitors whose device asks for less motion
+see everything still.
+
 Editing: change a file in src/ (for example src/sections/pricing.html), then run
   python3 build.py
 to regenerate all pages. The generated .html files are what you upload.
