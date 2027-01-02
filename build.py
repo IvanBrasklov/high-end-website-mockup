@@ -8,6 +8,7 @@ Styles live in css/site.css and scripts in js/site.js; those are used as they ar
 import html
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -266,6 +267,35 @@ PAGES = [
      "sections": ["notfound"]},
 ]
 
+# Pages where the promotion popup would get in the way. The contact page only needs the script, to fill in the offer.
+NO_PROMO = {"contact.html", "thank-you.html", "privacy.html", "404.html"}
+
+def promo_until():
+    """When the promotion ends (data-until in src/promo.html), or None once it has ended or been deleted."""
+    if not (SRC / "promo.html").exists():
+        return None
+    until = re.search(r'data-until="([^"]+)"', part("promo.html"))[1]
+    return until if datetime.now(timezone.utc) < datetime.fromisoformat(until) else None
+
+def promo(p):
+    """The promotion popups, and the script that shows them and ends the promotion on time."""
+    if not promo_until() or (p["file"] in NO_PROMO and p["file"] != "contact.html"):
+        return ""
+    script = '<script src="js/promo.js"></script>\n'
+    return script if p["file"] == "contact.html" else part("promo.html") + script
+
+def promo_hero(out):
+    """The homepage's January hero. Both heroes are in the page; this script shows the January one until the end date, before anything is drawn."""
+    if not promo_until():
+        return out
+    load = "".join(f'<link rel="preload" as="image" fetchpriority="high" media="({m}-width:{w}px)" href="img/{f}.webp">'
+                   for m, w, f in (("min", 641, "january"), ("max", 640, "january-phone")))
+    script = (f'<script>if(Date.now()<Date.parse("{promo_until()}")){{document.documentElement.classList.add("jan");'
+              f"document.head.insertAdjacentHTML('beforeend','{load}')}}</script>\n")
+    out = out.replace("</head>", script + "</head>", 1)
+    # lazy: the normal hero's picture isn't downloaded while that hero is hidden
+    return out.replace('fetchpriority="high">\n  <span class="orb', 'loading="lazy">\n  <span class="orb', 1)
+
 def build(p):
     header = part("header.html")
     if p["nav"]:
@@ -273,6 +303,8 @@ def build(p):
         header = header.replace(f'<a href="{p["nav"]}">', f'<a href="{p["nav"]}" aria-current="{here}">', 1)
     strip = lambda h: re.sub(r'<div class="head">.*?</p>\s*</div>\s*', "", h, count=1, flags=re.S)
     body = "".join(strip(section(s)) if s in p.get("strip", []) else section(s) for s in p["sections"])
+    if p["file"] == "index.html" and promo_until():
+        body = body.replace(section("hero"), section("hero") + section("january"), 1)
     if p["file"] == "contact.html":
         body = body.replace("<h2>Tell us a little about your business.</h2>", "<h1>Tell us a little about your business.</h1>", 1)
     body = body.replace("    <!-- packages: src/pricing.json -->\n", pricing())
@@ -286,12 +318,14 @@ def build(p):
     if "crumbs" in p:
         body = body.replace("<!-- breadcrumbs -->", breadcrumbs(p))
     out = head(p) + "\n" + part("sprite.html") + "\n" + header + '\n<main id="top">\n' + body + "</main>\n\n" + part("footer.html")
-    out += '\n<script src="js/site.js"></script>\n'
+    out += '\n<script src="js/site.js"></script>\n' + promo(p)
     if p.get("hot"):
         out += part("hot.html")
     out += "</body>\n</html>\n"
     # Link straight to the final address, so visitors and Google skip the .html redirect.
     out = re.sub(r'href="([a-z0-9-]+\.html)(#[^"]*)?"', lambda m: f'href="{path(m[1])}{m[2] or ""}"', out)
+    if p["file"] == "index.html":
+        out = promo_hero(out)
     if p["file"] == "404.html":  # shown at any address, such as /shop/old-page, so its files need full paths
         out = re.sub(r'(href|src)="(?![a-z]+:|[/#])', r'\1="/', out)
     (ROOT / p["file"]).write_text(out)

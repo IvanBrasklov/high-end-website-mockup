@@ -223,5 +223,135 @@
 <a class="wa" href="https://wa.me/27659676396" target="_blank" rel="noopener noreferrer" aria-label="Chat with Iverflow on WhatsApp"><svg><use href="#i-wa"/></svg><span>Chat on WhatsApp</span></a>
 
 <script src="js/site.js"></script>
+<!-- January 2027 promotion popups: the main one (.pm) and the one for people about to leave (.px).
+     data-until is the end date for the whole promotion, the January hero (src/sections/january.html) included: midnight at the end of
+     31 January, South African time. From then on js/promo.js shows nothing, and build.py leaves it all out of the pages. -->
+<template id="promo" data-until="2027-02-01T00:00:00+02:00">
+<style>
+.pm{color-scheme:light;position:fixed;inset:0;margin:auto;width:min(880px,calc(100vw - 88px));max-width:none;height:fit-content;max-height:none;padding:0;border:0;border-radius:28px;overflow:visible;background:#fff;color:#000E17;box-shadow:0 50px 100px -30px rgba(0,0,0,.8)}
+.pm::backdrop{background:rgba(0,14,23,.74)}
+html:has(.pm[open]){overflow:hidden}
+.pm-in{position:relative;padding:44px 48px 32px}
+.pm-x{position:absolute;z-index:3;top:20px;right:20px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff0f8;color:#000E17;display:grid;place-items:center;cursor:pointer}
+.pm-x svg{width:20px;height:20px}
+.pm-top{width:min(500px,64%);min-height:398px;margin-bottom:14px}
+.pm .kick{margin:0}
+.pm h2:focus{outline:none}
+.pm h2{margin-top:16px;font-size:clamp(46px,6.4vw,62px);line-height:1;font-stretch:118%;letter-spacing:-.025em}
+.pm-lead{margin-top:18px;font-size:22px;line-height:1.45;color:#5d5264}
+.pm-plus{display:flex;gap:12px;margin-top:20px;font-size:18px;line-height:1.5}
+.pm-plus svg{flex:none;width:22px;height:22px;margin-top:2px;color:#c8077a}
+.pm-blob{position:absolute;z-index:1;top:64px;right:-72px;width:min(380px,38vw);aspect-ratio:1;display:grid;place-items:center;container-type:inline-size;pointer-events:none}
+.pm-blob svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pm-blob p{position:relative;rotate:-7deg;text-align:center;font-weight:800;font-stretch:118%;font-size:7.4cqw;line-height:1.1;letter-spacing:-.02em}
+.pm-blob b{display:block;font-size:25.8cqw;line-height:.94;font-weight:800;letter-spacing:-.025em}
+.pm-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pm-m li{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:14px 18px 16px;border-radius:18px;background:var(--c);font-size:15px;font-weight:600}
+.pm-m b{font-size:clamp(28px,4.5vw,42px);line-height:.9;font-weight:800;font-stretch:118%;letter-spacing:-.02em}
+.pm-m li:last-child{padding:12px 16px 14px;border:2px solid #ecdfe8;color:#5d5264}
+.pm-m li:last-child b{font-size:30px;line-height:1}
+.pm-go{display:flex;align-items:center;gap:12px;margin-top:26px}
+.pm-go .btn{min-height:56px;padding:0 28px;font-size:17px}
+.pm-no{min-height:56px;padding:0 22px;border:0;background:none;color:inherit;font:600 17px Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pm-fine{margin-top:22px;font-size:14px;line-height:1.5;color:#5d5264}
+@media(max-width:1060px){.pm-blob{right:-36px}}
+/* short laptop screens */
+@media(min-width:761px) and (max-height:800px){
+.pm{width:min(800px,calc(100vw - 88px))}
+.pm-in{padding:28px 36px 22px}.pm-x{top:14px;right:14px;width:44px;height:44px}
+.pm-top{min-height:282px}.pm h2{margin-top:12px;font-size:clamp(40px,5.6vw,50px)}
+.pm-lead{margin-top:12px;font-size:19px}.pm-plus{margin-top:12px;font-size:16px}
+.pm-blob{top:40px;width:min(268px,34vw);right:-30px}
+.pm-m li{gap:8px;padding:10px 14px 12px}.pm-m li:last-child{padding:8px 12px 10px}.pm-m b{font-size:clamp(26px,4vw,36px)}.pm-m li:last-child b{font-size:26px}
+.pm-go{margin-top:18px}.pm-go .btn,.pm-no{min-height:50px}.pm-fine{margin-top:12px;font-size:13px}
+}
+/* phones: a sheet at the bottom of the screen, with the blob on its top edge */
+@media(max-width:760px){
+.pm{width:auto;max-width:520px;margin:auto auto 8px;left:8px;right:8px}
+.pm-in{padding:112px 22px 16px}.pm-x{top:12px;right:12px;width:44px;height:44px}
+.pm-blob{top:-104px;left:0;right:0;margin:auto;width:210px}
+.pm-top{width:auto;min-height:0}
+.pm h2{margin-top:12px;font-size:clamp(34px,10.6vw,42px)}
+.pm-lead{margin-top:12px;font-size:17px}.pm-plus{margin-top:14px;font-size:16px;line-height:1.45}
+.pm-m{display:none}.pm-top{margin-bottom:0}
+.pm-go{flex-direction:column;gap:2px;margin-top:18px}.pm-go .btn{width:100%}.pm-no{min-height:44px;font-size:16px}
+.pm-fine{margin-top:6px;font-size:13px;line-height:1.45}
+}
+@media(max-width:760px) and (max-height:720px){.pm-in{padding-top:84px}.pm-blob{top:-76px;width:156px}.pm-plus{display:none}.pm h2{font-size:clamp(32px,9.6vw,38px)}}
+@media(max-width:385px){.pm .kick{font-size:14px}.pm .kick::before{width:16px}}
+/* very short phones, then a phone on its side or a very small window: there everything stays inside the box and scrolls */
+@media(max-width:480px) and (max-height:580px){.pm-in{padding-top:82px}.pm-blob{top:-56px;width:130px}.pm-no{display:none}}
+@media(min-width:481px) and (max-height:580px){
+.pm{margin:auto;overflow:hidden}.pm-in{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
+.pm-blob{top:16px;left:auto;right:56px;margin:0;width:min(190px,30vw)}
+.pm-in{padding-top:24px}.pm-top{width:60%;min-height:0;margin-bottom:0}.pm-m{display:none}
+}
+/* the popup for people about to leave. Computers only, so it has no phone version */
+.px{width:min(980px,calc(100vw - 168px));display:none;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.px[open]{display:grid}
+.px-p{width:100%;height:100%;min-height:548px;object-fit:cover;object-position:0 50%;border-radius:28px 0 0 28px}
+.px .pm-blob{top:auto;right:auto;left:-76px;bottom:-58px;width:min(330px,31vw)}
+.px-in{padding:48px 48px 32px}
+.pm.px h2{margin-top:20px;font-size:clamp(44px,5vw,56px)}
+.px-in p{margin-top:16px;font-size:20px;line-height:1.45}.px-in p.px-g{margin-top:18px;color:#5d5264}
+.px .pm-go{flex-wrap:wrap;margin-top:24px}.px .pm-go .btn{padding:0 24px}.px .pm-go .btn svg{width:24px;height:24px}
+.px .pm-go .wab{background:#25d366;color:#05301a}
+.px .pm-no{min-height:44px;margin-top:8px;padding:0;font-size:16px}
+.px-in p.pm-fine{margin-top:8px;font-size:13px;line-height:1.5}
+@media(max-height:720px){.px{width:min(900px,calc(100vw - 168px))}.px-p{min-height:420px}.px-in{padding:30px 36px 20px}.pm.px h2{margin-top:12px;font-size:42px}.px-in p,.px-in p.px-g{margin-top:12px;font-size:18px}.px .pm-go{margin-top:16px}.px .pm-blob{width:min(260px,28vw);left:-56px;bottom:-36px}}
+@media(prefers-reduced-motion:no-preference){
+.pm[open]{animation:pm-in .5s cubic-bezier(.2,.8,.2,1)}.pm[open]::backdrop{animation:pm-bg .3s}
+.pm[open] .pm-blob{animation:pm-pop .6s .2s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes pm-in{from{opacity:0;transform:translateY(28px)}}@keyframes pm-bg{from{opacity:0}}@keyframes pm-pop{from{transform:scale(.6)}}
+}
+</style>
+<dialog class="pm" aria-labelledby="pm-h">
+  <button class="pm-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="pm-in">
+    <div class="pm-blob" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="pm-b" d="M104 6C146 2 170 34 188 64C206 96 196 138 166 166C138 192 98 200 62 184C24 168 4 130 12 88C20 46 60 10 104 6Z"/></defs><use href="#pm-b" fill="#FF954F" transform="rotate(150 100 100)"/><use href="#pm-b" fill="#5b8cff" transform="rotate(-95 100 100)"/><use href="#pm-b" fill="#FF25A4" transform="translate(3 3) scale(.97)"/></svg>
+      <p>3 months<b>FREE</b>hosting</p>
+    </div>
+    <div class="pm-top">
+      <div class="kick">January offer, ends Sunday 31 January</div>
+      <h2 id="pm-h" tabindex="-1" autofocus>New year.<br>New website.</h2>
+      <p class="pm-lead">Book any website by 31 January and your first 3 months of hosting are free.</p>
+      <p class="pm-plus"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Business Presence and Business Plus also get a <b>Google Business Profile setup</b>, worth from R800.</span></p>
+    </div>
+    <ul class="pm-m">
+      <li style="--c:#5b8cff">Month 1<b>FREE</b></li>
+      <li style="--c:#FF25A4">Month 2<b>FREE</b></li>
+      <li style="--c:#FF954F">Month 3<b>FREE</b></li>
+      <li>From month 4<b>R200+</b></li>
+    </ul>
+    <div class="pm-go">
+      <a class="btn p" href="/contact#n-web" data-offer>Get the January offer <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="pm-no" type="button" data-close>No thanks</button>
+    </div>
+    <p class="pm-fine">Deposit paid by 31 January 2027. Free months are on our Managed Hosting plan and start when your website goes live. From month 4, hosting is from R200 a month. WordPress, Webflow and online shop fees are quoted separately.</p>
+  </div>
+</dialog>
+
+<dialog class="pm px" aria-labelledby="px-h">
+  <button class="pm-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <img class="px-p" src="img/january-exit.webp" width="430" height="533" alt="">
+  <div class="pm-blob" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="px-b" d="M104 6C146 2 170 34 188 64C206 96 196 138 166 166C138 192 98 200 62 184C24 168 4 130 12 88C20 46 60 10 104 6Z"/></defs><use href="#px-b" fill="#FF954F" transform="rotate(150 100 100)"/><use href="#px-b" fill="#5b8cff" transform="rotate(-95 100 100)"/><use href="#px-b" fill="#FF25A4" transform="translate(3 3) scale(.97)"/></svg>
+    <p>3 months<b>FREE</b>hosting</p>
+  </div>
+  <div class="px-in">
+    <div class="kick">January offer, ends Sunday 31 January</div>
+    <h2 id="px-h" tabindex="-1" autofocus>Before<br>you go.</h2>
+    <p class="px-g">Book any website by 31 January and your first 3 months of hosting are free.</p>
+    <p><b>Not sure which website you need?</b><br>Ask us on WhatsApp.</p>
+    <div class="pm-go">
+      <a class="btn wab" href="https://wa.me/27659676396?text=Hi%20Iverflow%2C%20I%20have%20a%20question%20about%20the%20January%20website%20offer." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+      <a class="btn o" href="/contact#n-web" data-offer>Get the offer</a>
+    </div>
+    <button class="pm-no" type="button" data-close>No thanks</button>
+    <p class="pm-fine">Deposit paid by 31 January 2027. Managed Hosting plan, starting when your website goes live. From month 4, hosting is from R200 a month. WordPress, Webflow and online shop fees are quoted separately.</p>
+  </div>
+</dialog>
+</template>
+<script src="js/promo.js"></script>
 </body>
 </html>

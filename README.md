@@ -27,6 +27,19 @@ Other files
 - _redirects                 Sends old .html addresses to the clean ones (written by build.py).
 - _headers                   Keeps the *.workers.dev copies of the site out of Google.
 
+January 2027 promotion (homepage hero, popup, exit popup)
+- It all ends by itself at midnight at the end of 31 January 2027, South African time, and the normal homepage hero
+  comes back. Nobody has to do anything.
+- The end date is in one place: data-until in src/promo.html. To stop early, move it to an earlier time, run
+  python3 build.py and publish.
+- src/sections/january.html is the hero. src/promo.html holds both popups. js/promo.js decides when they show.
+- The popup opens 7 seconds into a visit. Once shown or closed it stays away for 3 hours.
+- The exit popup shows on computers when the mouse leaves through the top of the window, at most once every 3 hours.
+- Neither shows on the contact, thank-you, privacy and 404 pages, or to someone who has already clicked an offer button.
+- To change the timing, edit DELAY and HOURS at the top of js/promo.js.
+- To tidy up afterwards, run python3 build.py and publish. Then delete src/promo.html, src/sections/january.html,
+  js/promo.js and img/january*.webp.
+
 Editing: change a file in src/ (for example src/sections/pricing.html), then run
   python3 build.py
 to regenerate all pages. The generated .html files are what you upload.

@@ -1,0 +1,58 @@
+<!-- January 2027 hero. build.py adds it after the normal hero. It stays hidden unless the page's <head> script marks the page "jan",
+     which only happens before the end date in src/promo.html. From then on visitors see the normal hero again. -->
+<style>
+.jh{display:none}
+html.jan main>.hero{display:none}
+html.jan .jh{display:block}
+.jh{--f:max(150px,min(18.6vw,29.8vh,320px));--side:max(5vw,16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));position:relative;isolation:isolate;overflow:clip;min-height:min(100vh,1000px);padding:112px var(--side) 40px;background:#0a0e30;color:#f5eff8;color-scheme:dark}
+@supports(height:1svh){.jh{--f:max(150px,min(18.6vw,29.8svh,320px));min-height:min(100svh,1000px)}}
+/* the photo is a little wider than the screen, so the man sits left and his screen ends where the text begins */
+.jh-p img{position:absolute;z-index:-2;left:-16.6vw;width:116.6vw;max-width:none;top:min(0px,var(--f) - 18.6vw);height:max(65.5vw,calc(100% + 18.6vw - var(--f)));object-fit:cover;object-position:37% 0}
+.jh::before{content:"";position:absolute;z-index:-1;inset:0 0 auto 30.5vw;height:calc(var(--f) + 292px);background:linear-gradient(90deg,rgba(22,28,104,0),rgba(22,28,104,.72) 16%,rgba(34,26,104,.72));-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.jh::after{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:120px;background:linear-gradient(rgba(0,14,23,.6),rgba(0,14,23,0))}
+.jh h1{width:fit-content;margin-left:auto;font-stretch:118%;letter-spacing:-.025em;line-height:1}
+.jh h1 span{display:block;font-size:calc(var(--f)*.2)}
+.jh h1 b{display:block;margin:calc(var(--f)*.075) 0 0 -.045em;font-size:var(--f);line-height:.74;font-weight:800;color:#FF25A4;text-shadow:0 0 70px rgba(255,37,164,.55)}
+.jh-t{position:relative;width:min(396px,46vw);margin:clamp(28px,6.2vh,56px) 0 0 auto}
+.jh-t::before{content:"";position:absolute;z-index:-1;inset:-190px -100vw -400px -84px;background:linear-gradient(90deg,rgba(10,14,48,0),rgba(10,14,48,.94) 84px);-webkit-mask-image:linear-gradient(transparent,#000 220px);mask-image:linear-gradient(transparent,#000 220px)}
+.jh .kick{color:#FF5CBB;margin:0}
+.jh h2{margin-top:14px;font-size:clamp(34px,2.95vw,42px);line-height:1;font-stretch:118%;letter-spacing:-.025em}
+.jh-t p{margin:14px 0 0;font-size:18px;line-height:1.5;color:#d9cfe4}
+.jh .btn{margin-top:22px;min-height:56px;padding:0 28px;font-size:17px}
+.jh-t .jh-f{margin-top:18px;max-width:262px;font-size:13px;color:#c9bccf;text-wrap:balance}
+/* narrower and shorter screens: the text starts further left, so the WhatsApp button doesn't cover it */
+@media(min-width:641px) and (max-width:1239px){.jh-t{width:min(470px,47vw)}}
+@media(min-width:641px) and (max-width:800px){.jh .kick{font-size:14px;white-space:nowrap}}
+@media(min-width:641px) and (max-height:720px){.jh{padding-top:98px}.jh-t{width:min(490px,47vw)}.jh-t p{margin-top:10px;font-size:17px}.jh .btn{margin-top:16px;min-height:52px}.jh-t .jh-f{margin-top:12px}}
+@media(min-width:641px) and (max-height:480px){.jh{--f:110px;padding-top:84px}.jh-t{margin-top:20px}.jh h2{font-size:30px}}
+/* phones: FREE on top, then the photo, then the offer */
+@media(max-width:640px){
+.jh{--f:calc((100vw - 2*var(--side))/3.17);min-height:0;padding-top:92px;padding-bottom:36px}
+.jh-p img{left:0;width:100%;top:112px;height:97vw;object-position:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 58%,transparent 88%);mask-image:linear-gradient(transparent,#000 22%,#000 58%,transparent 88%)}
+.jh::before{display:none}
+.jh h1{margin-left:0}.jh h1 span{font-size:calc(var(--f)*.31)}.jh h1 b{margin-top:calc(var(--f)*.11)}
+.jh-t{width:auto;margin-top:54vw}.jh-t::before{display:none}
+.jh .kick{font-size:15px}.jh h2{margin-top:12px;font-size:clamp(32px,9.6vw,44px)}.jh-t p{margin-top:12px;font-size:17px}
+.jh .btn{width:100%;margin-top:20px}.jh-t .jh-f{max-width:none;margin-top:16px;padding-right:72px}
+}
+@media(max-width:640px) and (max-height:720px){.jh-p img{height:84vw}.jh-t{margin-top:41vw}.jh-t p{margin-top:10px;font-size:16px}.jh .btn{margin-top:16px;min-height:52px}}
+@media(prefers-reduced-motion:no-preference){
+.jh h1 span,.jh-t>*{animation:jh-up .9s .3s cubic-bezier(.2,.8,.2,1) both}.jh h1 span{animation-delay:0s}
+.jh h1 b{animation:jh-pop .9s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes jh-up{from{opacity:0;transform:translateY(28px)}}@keyframes jh-pop{from{opacity:0;transform:scale(.92)}}
+}
+</style>
+<section class="jh" data-nosnippet>
+  <picture class="jh-p"><source media="(max-width:640px)" srcset="img/january-phone.webp"><img src="img/january.webp" width="1460" height="820" alt="" loading="lazy"></picture>
+  <div class="wrap">
+    <h1><span>3 months' hosting</span> <b>FREE</b></h1>
+    <div class="jh-t">
+      <div class="kick">January offer, ends Sunday 31 January</div>
+      <h2>New year.<br>New website.</h2>
+      <p>Book any website by 31 January and we'll host it free for 3 months. From month 4, hosting is from R200 a month.</p>
+      <a class="btn p" href="contact.html#n-web" data-offer>Get the January offer <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="jh-f">Deposit paid by 31 January 2027. Free months are on our Managed Hosting plan and start when your website goes live. WordPress, Webflow and online shop fees are quoted separately.</p>
+    </div>
+  </div>
+</section>
+
